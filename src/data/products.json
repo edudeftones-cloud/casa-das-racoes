@@ -1,0 +1,327 @@
+[
+ {
+  "id": "petisco-de-amendoim",
+  "nome": "petisco de amendoim",
+  "cat": "petiscos",
+  "preco": 3490,
+  "fotos": [
+   "products_peanut-butter-bites",
+   "products_peanut-butter-bites-2"
+  ],
+  "estoque": 20,
+  "selo": "mais vendido",
+  "aprovado": true,
+  "frase": "rabo em modo helicóptero, toda vez",
+  "desc": "Biscoitinhos macios de pasta de amendoim, no tamanho certo para treino, passeio ou só porque ele fez aquela cara.",
+  "itens": [
+   "Pasta de amendoim sem xilitol",
+   "Textura macia, fácil de partir",
+   "Pacote de 200 g com fecho"
+  ]
+ },
+ {
+  "id": "racao-superfood",
+  "nome": "ração superfood",
+  "cat": "petiscos",
+  "preco": 18990,
+  "fotos": [
+   "products_superfood-kibble",
+   "products_superfood-kibble-2"
+  ],
+  "estoque": 20,
+  "aprovado": true,
+  "frase": "a tigela voltou brilhando",
+  "desc": "Ração seca para cães adultos, com grãos crocantes e receita simples de ler. Para o jantar que faz ele chegar antes de você chamar.",
+  "itens": [
+   "Para cães adultos",
+   "Grão médio e crocante",
+   "Saco de 7,5 kg"
+  ]
+ },
+ {
+  "id": "palito-dental",
+  "nome": "palito dental",
+  "cat": "petiscos",
+  "preco": 4490,
+  "fotos": [
+   "products_dental-chew-pack"
+  ],
+  "estoque": 20,
+  "frase": "bafo de dragão, nunca mais",
+  "desc": "Palitos mastigáveis com ranhuras que ajudam na rotina de limpeza entre uma escovação e outra.",
+  "itens": [
+   "Pacote com 14 palitos",
+   "Formato com ranhuras",
+   "Um por dia já basta"
+  ]
+ },
+ {
+  "id": "comedouro-lento",
+  "nome": "comedouro de cerâmica",
+  "cat": "petiscos",
+  "preco": 8990,
+  "fotos": [
+   "products_ceramic-slow-bowl"
+  ],
+  "estoque": 20,
+  "frase": "agora o jantar dura mais que 9 segundos",
+  "desc": "Pesado o bastante para não passear pela cozinha e bonito o bastante para ficar à vista.",
+  "itens": [
+   "Cerâmica esmaltada",
+   "Base antiderrapante",
+   "Pode ir à lava-louças"
+  ]
+ },
+ {
+  "id": "corda-cabo-de-guerra",
+  "nome": "corda cabo de guerra",
+  "cat": "brinquedos",
+  "preco": 4990,
+  "fotos": [
+   "products_rope-tug-bundle",
+   "products_rope-tug-bundle-2"
+  ],
+  "estoque": 20,
+  "selo": "mais vendido",
+  "aprovado": true,
+  "frase": "3 semanas de puxão e segue inteira",
+  "desc": "Corda trançada para puxar, morder e carregar pela casa como um troféu.",
+  "itens": [
+   "Algodão trançado",
+   "Nós reforçados nas pontas",
+   "Para cães médios e grandes"
+  ]
+ },
+ {
+  "id": "turma-do-barulho",
+  "nome": "turma do barulho",
+  "cat": "brinquedos",
+  "preco": 3990,
+  "fotos": [
+   "products_squeaky-friends-set",
+   "products_squeaky-friends-set-2"
+  ],
+  "estoque": 20,
+  "frase": "peço desculpas aos vizinhos",
+  "desc": "Bichinhos de pelúcia com apito, prontos para serem adotados, sacudidos e amados até a última costura.",
+  "itens": [
+   "Pelúcia com apito",
+   "Costura dupla",
+   "Lavável à máquina"
+  ]
+ },
+ {
+  "id": "tabuleiro-de-petiscos",
+  "nome": "tabuleiro de petiscos",
+  "cat": "brinquedos",
+  "preco": 11990,
+  "fotos": [
+   "products_puzzle-feeder-pro",
+   "products_puzzle-feeder-pro-2"
+  ],
+  "estoque": 3,
+  "aprovado": true,
+  "frase": "finalmente, um jantar que reage",
+  "desc": "Esconda os petiscos, embaralhe as peças e veja a cabecinha trabalhar. Cansa mais que uma volta no quarteirão.",
+  "itens": [
+   "Três níveis de dificuldade",
+   "Peças fáceis de lavar",
+   "Pés de borracha"
+  ]
+ },
+ {
+  "id": "trio-de-bolinhas",
+  "nome": "trio de bolinhas",
+  "cat": "brinquedos",
+  "preco": 2990,
+  "fotos": [
+   "products_fetch-ball-trio",
+   "home_play"
+  ],
+  "estoque": 20,
+  "aprovado": true,
+  "frase": "uma para o parque, duas para o sofá",
+  "desc": "Três bolinhas que quicam bem e aparecem até na grama alta. Uma delas vai sumir. É a regra.",
+  "itens": [
+   "Três unidades",
+   "6,5 cm de diâmetro",
+   "Cor fácil de achar"
+  ]
+ },
+ {
+  "id": "casinha-aconchegante",
+  "nome": "casinha aconchegante",
+  "cat": "camas",
+  "preco": 24990,
+  "fotos": [
+   "products_cozy-dog-house"
+  ],
+  "estoque": 20,
+  "selo": "mais vendido",
+  "frase": "entrou e não saiu mais",
+  "desc": "Uma casinha de madeira com entrada larga e teto que protege do vento. O endereço oficial de quem manda na casa.",
+  "itens": [
+   "Madeira lixada, sem farpas",
+   "Entrada larga e base elevada",
+   "Montagem simples em casa"
+  ]
+ },
+ {
+  "id": "cama-nuvem",
+  "nome": "cama nuvem",
+  "cat": "camas",
+  "preco": 34990,
+  "fotos": [
+   "products_cloud-nine-bed"
+  ],
+  "estoque": 20,
+  "aprovado": true,
+  "frase": "ele não sai de dentro",
+  "desc": "O canto mais aconchegante da casa. Bordas altas para apoiar a cabeça e enchimento que abraça de volta.",
+  "itens": [
+   "Base de espuma firme",
+   "Capa removível e lavável",
+   "Bordas altas e macias"
+  ]
+ },
+ {
+  "id": "cama-cesto",
+  "nome": "cama cesto",
+  "cat": "camas",
+  "preco": 27990,
+  "fotos": [
+   "products_woven-basket-bed"
+  ],
+  "estoque": 20,
+  "selo": "novo",
+  "frase": "combina com a sala e com o cachorro",
+  "desc": "Cesto trançado à mão com almofada alta. Parece decoração até alguém deitar em cima.",
+  "itens": [
+   "Fibra natural trançada",
+   "Almofada com capa lavável",
+   "Alças para mudar de lugar"
+  ]
+ },
+ {
+  "id": "peitoral-aventura",
+  "nome": "peitoral aventura",
+  "cat": "passeio",
+  "preco": 12990,
+  "fotos": [
+   "products_adventure-harness"
+  ],
+  "estoque": 20,
+  "aprovado": true,
+  "frase": "chega de puxão (quase sempre)",
+  "desc": "Peitoral ajustável que distribui a força pelo peito, não pelo pescoço. Veste em dez segundos.",
+  "itens": [
+   "Quatro pontos de ajuste",
+   "Argola frontal e nas costas",
+   "Tamanhos P ao GG"
+  ]
+ },
+ {
+  "id": "guia-do-dia-a-dia",
+  "nome": "guia do dia a dia",
+  "cat": "passeio",
+  "preco": 7990,
+  "fotos": [
+   "products_everyday-leash"
+  ],
+  "estoque": 20,
+  "frase": "ouviu o barulhinho, já está na porta",
+  "desc": "A guia que mora no gancho da entrada. Firme na mão, leve no bolso.",
+  "itens": [
+   "1,5 m de comprimento",
+   "Mosquetão de metal",
+   "Alça confortável"
+  ]
+ },
+ {
+  "id": "capa-de-chuva",
+  "nome": "capa de chuva",
+  "cat": "passeio",
+  "preco": 14990,
+  "fotos": [
+   "products_puddle-proof-raincoat"
+  ],
+  "estoque": 20,
+  "selo": "novo",
+  "frase": "poça? que poça?",
+  "desc": "Capuz, barriga coberta e muito estilo. O passeio acontece mesmo quando o céu discorda.",
+  "itens": [
+   "Tecido impermeável",
+   "Capuz ajustável",
+   "Abertura para a guia"
+  ]
+ },
+ {
+  "id": "manta-de-viagem",
+  "nome": "manta de viagem",
+  "cat": "passeio",
+  "preco": 9990,
+  "fotos": [
+   "products_snuggle-travel-blanket"
+  ],
+  "estoque": 20,
+  "frase": "aprovada em praia, carro e colo",
+  "desc": "Uma manta macia que dobra pequeno e aquece grande. Vai no carro, na mala e no sofá da avó.",
+  "itens": [
+   "100 x 75 cm",
+   "Seca rápido",
+   "Vem com fita para enrolar"
+  ]
+ },
+ {
+  "id": "kit-banho-gentil",
+  "nome": "kit banho gentil",
+  "cat": "banho",
+  "preco": 12490,
+  "fotos": [
+   "products_grooming-kit"
+  ],
+  "estoque": 20,
+  "frase": "nem fugiu do chuveiro",
+  "desc": "Xampu suave, condicionador e escova de cerdas macias para um banho sem drama.",
+  "itens": [
+   "Xampu de 300 ml",
+   "Condicionador de 300 ml",
+   "Escova de cerdas macias"
+  ]
+ },
+ {
+  "id": "balsamo-de-patinhas",
+  "nome": "bálsamo de patinhas",
+  "cat": "banho",
+  "preco": 5990,
+  "fotos": [
+   "products_paw-balm-duo"
+  ],
+  "estoque": 20,
+  "aprovado": true,
+  "frase": "patinhas de spa",
+  "desc": "Bálsamo para as almofadinhas depois do asfalto quente, da areia e das aventuras.",
+  "itens": [
+   "Com cera de abelha e óleo de coco",
+   "Lata de 60 g",
+   "Um pouquinho rende muito"
+  ]
+ },
+ {
+  "id": "toalha-spa",
+  "nome": "toalha spa",
+  "cat": "banho",
+  "preco": 6490,
+  "fotos": [
+   "products_quick-dry-spa-towel"
+  ],
+  "estoque": 20,
+  "frase": "saiu do banho, entrou na novela",
+  "desc": "Toalha que absorve antes da sacudida. Quase sempre.",
+  "itens": [
+   "Microfibra macia",
+   "70 x 120 cm",
+   "Lavável à máquina"
+  ]
+ }
+]

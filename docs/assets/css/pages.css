@@ -1,0 +1,85 @@
+/* Sobre, contato e 404 */
+.ahero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; padding-block: 4rem }
+.ahero h1 { font-size: clamp(44px, 6.4vw, 96px) }
+.ahero .lead { margin-bottom: 1.75rem; max-width: 588px }
+.ahero__pic { position: relative; transform: perspective(900px) rotateX(calc(var(--my, 0) * -5deg)) rotateY(calc(var(--mx, 0) * 7deg)); transition: transform .4s var(--out) }
+.ahero__pic img { width: 100%; aspect-ratio: 1.25; object-fit: cover; object-position: 50% 42%; border-radius: 28px; rotate: 2deg; box-shadow: 0 30px 60px -30px rgb(60 30 10 / .45) }
+.ahero__pic i { position: absolute; z-index: 1; top: -20%; right: -10%; width: 60%; height: 60%; border-radius: 50%; background: rgb(242 220 144 / .55); pointer-events: none }
+.ahero__pic span { position: absolute; z-index: 2; left: -18px; bottom: -26px; width: clamp(80px, 9.03vw, 130px); rotate: -14deg }
+.tape { margin: 1.5rem -16px 0; padding: .9rem 0; background: var(--green); color: var(--lime); rotate: -1.5deg; overflow: clip }
+/* Anda com a rolagem, nunca sozinha: quem lê controla o movimento (WCAG 2.2.2) */
+.tape__t { display: flex; width: max-content; background: var(--green) }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .tape__t { animation: tape linear both; animation-timeline: view() } } }
+@keyframes tape { to { transform: translateX(-25%) } }
+.tape ul { display: flex } .tape li { display: flex; align-items: center; font: 800 clamp(1.1rem, 1.8vw, 1.625rem)/1.35 var(--display); letter-spacing: -.02em; white-space: nowrap } .tape li::after { content: ""; width: 22px; height: 22px; margin: -3px 2.5rem 0; background: var(--orange); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%) }
+
+/* Teste */
+.btest, .time, .rules, .team { padding-top: var(--space) }
+.btest__g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 2.5rem 0 1.75rem }
+.tcard { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 158px; padding: 1.5rem 1.4rem 1.3rem; background: #fff; border-radius: 20px; box-shadow: 0 14px 30px -20px rgb(60 30 10 / .45); rotate: -1.2deg } .tcard:nth-child(3n+2) { rotate: .8deg } .tcard:nth-child(3n) { rotate: -.6deg } .tcard.ok { background: #fbf3dc }
+.js .tcard.in { transition: opacity .9s var(--out), translate .5s var(--out), rotate .3s var(--spring), box-shadow .3s }
+.tcard h3 { padding-right: 104px; font-size: 1.35rem; line-height: 1.04; color: var(--forest) } .tcard > p { margin: .35rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.25 }
+.tcard > a { display: inline-flex; align-items: center; gap: .3rem; margin-top: .55rem; color: var(--green); font-size: .85rem; font-weight: 700; line-height: 1.25 } .tcard > a::after { content: ""; position: absolute; inset: 0 } .tcard > a .icon { width: 14px; height: 14px; transition: rotate .3s var(--out) }
+.verdict { position: absolute; top: 12px; right: 14px; padding: .35rem .6rem .25rem; border: 2px solid; border-radius: 6.4px; background: rgb(255 255 255 / .6); color: #b42318; font: 900 .78rem/1.15 var(--display); letter-spacing: .1em; text-transform: uppercase; rotate: 8deg } .ok .verdict { color: var(--deep); rotate: -6deg }
+@media (prefers-reduced-motion: no-preference) { .js .tcard:not(.in) .verdict { opacity: 0 } .js .tcard.in .verdict { animation: thunk .48s var(--out) .25s both } } @keyframes thunk { from { opacity: 0; scale: 1.9 } 55% { opacity: 1; scale: .92 } }
+.chew { display: flex; align-items: center; gap: 3px; margin-top: .75rem } .chew small { margin-right: .5rem; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase } .chew .paw { width: 18px; color: #cfcac5 } .chew .on { color: var(--orange) } .ok .chew .on { color: var(--green) }
+.btest__n { color: var(--muted); font-size: .9rem }
+
+/* Linha do tempo */
+.time__box { position: relative; margin-top: 2.5rem; padding-left: 72px }
+.time__line { position: absolute; left: 12px; top: 0; width: 26px; height: 100%; fill: none; stroke: var(--orange); stroke-width: 4; stroke-linecap: round; overflow: visible } .time__line path { vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 1)) }
+.time ol { display: grid; gap: 4.5rem } .time li { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.25rem; align-items: center }
+.time li::before { content: ""; position: absolute; left: -60px; top: 5px; width: 22px; height: 22px; border: 4px solid var(--green); border-radius: 50%; background: var(--lime) }
+.time li em { color: #c8431a; font-size: 1.4rem; line-height: 1.15 } .time h3 { margin: .2rem 0 .6rem; font-size: clamp(1.6rem, 2.78vw, 2.5rem); color: var(--forest) } .time p { max-width: 30.3em; color: var(--muted); line-height: 1.7 }
+.time figure { width: 240px; padding: 11.2px 11.2px 6.4px; rotate: 3deg; box-shadow: 0 20px 40px -24px rgb(0 0 0 / .45) } .time figcaption { padding: .5rem 0 .2rem; text-align: center; font-size: 1.05rem; line-height: 1.2; color: var(--forest) }
+
+/* Regras */
+.rules ol { margin-top: 2rem; border-top: 2px solid } .rules li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 2.5rem; align-items: center; padding: 2rem 0; border-bottom: 2px solid } .rules li > em { color: #e55526; font-size: 4rem; line-height: 1; letter-spacing: 0; align-self: start } .rules h3 { margin-bottom: .5rem; font-size: clamp(1.6rem, 3.06vw, 2.75rem); line-height: 1; color: var(--forest) } .rules p { max-width: 34.7em; color: var(--muted); line-height: 1.6 } .rules .sticker { position: absolute; right: 0; top: 50%; width: 80px; translate: 0 -50%; rotate: 10deg; pointer-events: none; transition: opacity .2s, rotate .3s var(--spring), scale .3s var(--spring) }
+@media (hover: hover) and (pointer: fine) { .rules .sticker { opacity: 0; scale: .6 } }
+
+/* Equipe */
+.team ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem } .team li { rotate: -2deg } .team li:nth-child(2) { rotate: 1.5deg } .team li:nth-child(3) { rotate: -1deg }
+.flip { display: block; width: 100%; perspective: 1200px; text-align: left } .flip__in { position: relative; display: block; transform-style: preserve-3d; transition: transform .7s var(--out) } .flip[aria-pressed=true] .flip__in { transform: rotateY(180deg) }
+.flip__f, .flip__b { backface-visibility: hidden } .flip__f { display: block; padding: 12.8px 12.8px 17.6px; box-shadow: 0 24px 44px -26px rgb(0 0 0 / .5) } .flip__f img { aspect-ratio: .8 } .flip__f b { display: block; margin-top: .9rem; font: 800 1.3rem/1.02 var(--display); letter-spacing: -.02em; color: var(--forest) } .flip__f i { display: block; margin: 0 0 .7rem; color: var(--muted); font-size: 1.05rem; line-height: 1.2 } .flip__f .chip { padding: .25rem .65rem; font: 700 .75rem/1.3 var(--body) } .flip__f .chip .icon { width: 12px; height: 12px }
+.flip__b { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: .9rem; padding: 1.75rem 1.5rem; transform: rotateY(180deg); font: italic 1.3rem/1.15 var(--serif) } .flip__b > b { margin-bottom: .35rem; font: 800 1.8rem/1 var(--display); letter-spacing: -.03em } .flip__b small { display: block; font: 700 .72rem/1.25 var(--body); letter-spacing: .1em; text-transform: uppercase }
+.cta { width: min(100% - 2rem, 1250px); max-width: none; margin-top: var(--space); margin-bottom: 8px } .cta > div { position: relative; padding: 4rem 1.5rem; border-radius: 32px; background: var(--accent); color: #fff; text-align: center; rotate: -1deg } .cta h2 { margin-bottom: 1.5rem; font-size: clamp(2.1rem, 4.45vw, 4rem); line-height: .95; letter-spacing: -.04em } .cta .btn { min-height: 47px; padding: .85rem 1.75rem; font-size: 1rem; font-weight: 700; --f: #c24e0c } .cta span:has(.sticker) { position: absolute; top: -40px; right: 6%; width: 120px; rotate: 14deg }
+
+/* Contato */
+.chero { padding-block: 4rem 1rem; text-align: center } .chero .eyebrow { margin-inline: auto } .chero h1 { position: relative; width: fit-content; margin-inline: auto } .chero .h-st { top: -.55em; right: -.55em } .chero .lead { margin-inline: auto; max-width: 672px }
+.status { display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.25rem; padding: .5rem 1rem; border-radius: 99px; background: #fff; color: #4a3526; font-weight: 600; font-size: .9rem; line-height: 1.2; box-shadow: 0 6px 18px -10px rgb(60 30 10 / .35) } .status i { width: 10px; height: 10px; border-radius: 50%; background: #8b8b8b } .status.on i { background: #1f9d55; animation: ping 1.8s var(--out) infinite } @keyframes ping { from { box-shadow: 0 0 0 0 rgb(31 157 85 / .5) } to { box-shadow: 0 0 0 10px transparent } }
+.cgrid { display: grid; grid-template-columns: 413fr 559fr; gap: 2rem; align-items: start; max-width: 1004px; padding-top: 1.5rem }
+.ways { display: grid; gap: 1.1rem } .way { position: relative; display: flex; align-items: center; gap: 1rem; min-height: 82px; padding: 1.2rem 1.4rem 1.1rem 5rem; border-radius: 20px; box-shadow: 0 14px 28px -20px rgb(60 30 10 / .5); rotate: -3deg; transition: rotate .3s var(--spring), translate .3s var(--spring) } .way:nth-child(2) { rotate: 2deg } .way:nth-child(3) { rotate: -1.5deg } .way .sticker { position: absolute; left: 14.4px; top: 50%; width: 54px; translate: 0 -50%; rotate: -10deg; transition: rotate .3s var(--spring), scale .3s var(--spring) } .way > .icon { width: 21px; height: 21px; transition: rotate .3s var(--spring) } .way span { flex: 1; min-width: 0 } .way b { display: block; font: 800 1.2rem/1.05 var(--display); letter-spacing: -.02em } .way small { font-size: .92rem; line-height: 1.3; overflow-wrap: anywhere } .ways > p { padding: .5rem .25rem 0; font-size: .88rem; line-height: 1.6; color: var(--muted) }
+.cgrid .panel { box-shadow: 0 12px 40px rgb(60 30 10 / .08) }
+.topics { margin-bottom: 1rem } .topics label { display: inline-block; margin: 0 .3rem .5rem 0; cursor: pointer } .topics input { position: absolute; opacity: 0 } .topics span { display: block; padding: .45rem .9rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgb(60 30 10 / .25); color: var(--forest); font-weight: 500; font-size: .82rem; line-height: 1.35; transition: background .2s, color .2s, translate .2s var(--out) } .topics :checked + span { background: var(--forest); color: #fff } .topics :focus-visible + span { outline: 3px solid var(--royal); outline-offset: 2px }
+.count { margin: -.6rem 0 1rem; text-align: right; color: var(--muted); font-size: .8125rem } .sent { display: grid; justify-items: center; gap: 1rem; padding: 2.5rem 0; text-align: center } .sent:focus { outline: 0 } .sent .sticker { width: 120px; animation: bump .6s var(--spring) } .sent h2 { margin: 0; font-size: 2.2rem }
+.visit { padding-top: clamp(3rem, 6.1vw, 5.5rem); padding-bottom: 5rem } .visit__h { max-width: 720px } .visit__g { display: grid; grid-template-columns: 320px 1fr; gap: 1.25rem; align-items: start; margin-top: 2rem }
+.spots { display: grid; gap: .6rem; margin-bottom: 1rem } .spots button { position: relative; display: block; width: 100%; padding: .9rem 1.1rem .9rem 2.6rem; border: 2px solid transparent; border-radius: 16px; background: #fff; text-align: left; transition: border-color .2s, background .2s, translate .3s var(--spring) } .spots i { position: absolute; left: 1.1rem; top: 1.25rem; width: 12px; height: 12px; border-radius: 50%; background: var(--green) } .spots li:first-child i { background: var(--orange) } .spots b { display: block; line-height: 1.25; color: var(--forest) } .spots small { display: block; margin-top: .2rem; color: var(--muted); font-size: .85rem; line-height: 1.45 } .spots [aria-pressed=true] { background: #fbf3dc; border-color: var(--green) } .visit .btn--ink { min-height: 41px; padding-inline: 1.1rem; font-weight: 700 }
+.map { position: relative; min-height: 448px; border-radius: 24px; overflow: hidden; background: #e8f3e0; box-shadow: 0 24px 50px -30px rgb(60 30 10 / .55) } .map .maplibregl-ctrl-attrib { font-size: 12px; line-height: 20px } .map > svg { position: absolute; inset: 0; width: 100%; height: 100% } .map > p { position: absolute; inset: auto 0 20px; text-align: center; font-weight: 600; font-size: .9375rem } .map .maplibregl-map { position: absolute; inset: 0; font: inherit } .pin { display: grid; place-items: center; width: 30px; height: 30px; color: #fff; cursor: pointer } .pin::before { content: ""; position: absolute; inset: 0; border: 2px solid #fff; border-radius: 50%; background: var(--green); box-shadow: 0 6px 12px -4px rgb(0 0 0 / .35); transition: scale .2s var(--spring) } .pin svg { position: relative; width: 15px } .pin.is-shop { width: 46px; height: 46px } .pin.is-shop::before { border-radius: 50% 50% 50% 0; background: var(--orange); rotate: -45deg } .pin.is-shop svg { width: 23px } .pin:hover::before { scale: 1.12 } .maplibregl-popup-content { padding: .7rem 1rem !important; border-radius: 12px !important; font: 600 .875rem/1.35 var(--body) }
+
+/* 404 */
+.nf { display: grid; justify-items: center; padding-top: 6.6rem; text-align: center } .nf > .sticker { width: 110px; margin-bottom: .75rem; animation: bobn 4s ease-in-out infinite } @keyframes bobn { from, to { transform: rotate(-12deg) } 50% { transform: translateY(-10px) rotate(6deg) } } .nf__c { margin: 0 0 .4rem; color: #a8350b; font: 800 .95rem/1.05 var(--display); letter-spacing: .12em } .nf h1 { font-size: clamp(2.8rem, 5.78vw, 5.2rem); line-height: .95; letter-spacing: -.04em } .nf .lead { max-width: 448px; font-size: 1.1rem; line-height: 1.55 } .nf__a { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem 1.25rem; margin-top: 2rem }
+
+@media (hover: hover) and (pointer: fine) {
+  .js .tcard.in:hover { rotate: 0deg; translate: 0 -6px; box-shadow: 0 24px 40px -22px rgb(60 30 10 / .55) } .tcard:hover > a .icon { rotate: 45deg } .rules li:hover .sticker { opacity: 1; scale: 1; rotate: -6deg } .flip:not([aria-pressed=true]):hover .flip__in { transform: rotateY(10deg) }
+  .way:hover { rotate: 0deg; translate: 0 -4px } .way:hover .sticker { rotate: 6deg; scale: 1.12 } .way:hover > .icon { rotate: 45deg } .topics label:hover span { translate: 0 -2px } .topics label:hover input:not(:checked) + span { background: rgb(60 30 10 / .06) } .spots button:hover { translate: 4px 0; border-color: rgb(176 32 42 / .45) } .spots [aria-pressed=true]:hover { border-color: var(--green) }
+}
+@media (max-width: 899px) {
+  .ahero, .cgrid, .visit__g { grid-template-columns: 1fr } .ahero { padding-block: 2rem 3rem } .chero { padding-top: 2.5rem } .ahero__pic span { left: -18px } .topics span { padding: .65rem 1rem } .cgrid { gap: 2.2rem }
+  .btest__g { grid-template-columns: 1fr 1fr } .team ul { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto } .visit__g > .map { order: -1; min-height: 380px }
+}
+@media (max-width: 699px) {
+  .btest__g { grid-template-columns: 1fr } .time__box { padding-left: 46px } .time__line { width: 26px } .time li { grid-template-columns: 1fr } .time li::before { left: -46px } .time__line { left: 2px } .time figure { max-width: 230px } .rules li { grid-template-columns: 52px 1fr; gap: 1rem } .rules li > em { font-size: 2.6rem } .rules .sticker { width: 48px; top: 16px; translate: none } .cta span:has(.sticker) { width: 70px; top: -40px; right: 6% } .tape li { font-size: 1.05rem }
+}
+
+/* Medidas do original no celular: margem de 24px nas páginas internas e quantidade ao lado do botão. */
+@media (max-width: 699px) { .rules .sticker { width: 40px } }
+
+/* Casa das Rações: equipe e promessas */
+.vteam { padding-block: var(--space) 0 } .vteam .h-xl { color: var(--forest) }
+.vteam ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem }
+.vteam li { padding: 1.75rem; border-radius: 24px; background: #fff; box-shadow: 0 14px 34px -24px rgb(60 30 10 / .45) }
+.vteam__av { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 1rem; border-radius: 50%; background: var(--lime) } .vteam__av .paw { width: 32px; color: var(--royal) }
+.vteam b { display: block; font: 900 1.4rem/1.15 var(--display); color: var(--forest) } .vteam small { display: block; margin: .3rem 0 .8rem; font-weight: 600; color: var(--maroon) } .vteam p { color: var(--muted) }
+.vteam__all { background: var(--mint) !important; box-shadow: none !important; border: 1.5px dashed rgb(60 30 10 / .25) }
+.rules li > em .paw { width: 44px; color: var(--accent) }
+@media (max-width: 899px) { .vteam ul { grid-template-columns: 1fr } }

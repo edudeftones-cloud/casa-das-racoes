@@ -1,0 +1,107 @@
+// Testes no navegador. Uso: npm run build && npm run dev (outro terminal) && npm run test:e2e
+import * as pw from 'playwright'; import fs from 'node:fs'; import assert from 'node:assert/strict';
+const B = process.env.URL_BASE || 'http://localhost:4173/cozypaws-tema/', axe = fs.readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
+const N = process.env.NAVEGADOR || 'chrome'; // chrome, msedge, firefox ou webkit (Safari)
+const b = await (['firefox', 'webkit'].includes(N) ? pw[N].launch() : pw.chromium.launch({ channel: N })), PAGES = ['', 'loja/', 'loja/cama-nuvem/', 'sobre/', 'contato/', 'carrinho/', 'pedido/', 'conta/', 'nao-existe']; const T = [];
+const t = (n, f, o = {}) => T.push([n, f, o]);
+const buy = async p => { await p.goto(B + 'loja/cama-nuvem/'); await p.click('[data-pdp-add]'); await p.waitForSelector('#cart[open]'); };
+const fill = (p, o) => Promise.all(Object.entries(o).map(() => 0)).then(async () => { for (const k in o) await p.fill('#' + k, o[k]); });
+const DADOS = { nome: 'Ana <b>Lima</b>', email: 'ana@teste.com', telefone: '11987654321', endereco: 'Rua A, 10', cidade: 'São Paulo', cep: '05435000' };
+
+t('compra completa com recibo, conta e texto escapado', async p => {
+  await buy(p); assert.equal(await p.textContent('[data-cart-count]'), '1');
+  await p.click('#cart a.btn--full'); await p.waitForURL('**/carrinho/');
+  await p.click('[data-place]'); assert.match(await p.textContent('#nome-e'), /nome/i); assert.equal(await p.evaluate(() => document.activeElement.id), 'nome');
+  await fill(p, DADOS); assert.equal(await p.inputValue('#cep'), '05435-000'); assert.equal(await p.inputValue('#telefone'), '(11) 98765-4321');
+  await p.click('[data-place]'); await p.waitForURL('**/pedido/'); const r = await p.innerText('.receipt'); assert.match(r, /CP-\d{8}/); assert.match(r, /349,90/); assert.equal(await p.locator('.receipt h1 b').count(), 0);
+  const wa = await p.getAttribute('.receipt a[target]', 'href'); assert.ok(decodeURIComponent(wa).includes('1x cama nuvem'));
+  await p.reload(); assert.match(await p.innerText('.receipt'), /CP-/); assert.ok(await p.locator('[data-cart-count]').isHidden());
+  await p.goto(B + 'conta/'); assert.equal(await p.locator('.ord').count(), 1);
+});
+t('frete e retirada mudam o total', async p => {
+  await p.goto(B + 'loja/trio-de-bolinhas/'); await p.click('[data-pdp-now]'); await p.waitForURL('**/carrinho/'); assert.match(await p.innerText('[data-total]'), /49,80/);
+  await p.check('[value=retirada]'); assert.match(await p.innerText('[data-total]'), /29,90/); assert.ok(await p.locator('#endereco').isHidden());
+  await fill(p, { nome: 'Ana', email: 'a@b.co', telefone: '1133334444' }); await p.click('[data-place]'); await p.waitForURL('**/pedido/'); assert.match(await p.innerText('.receipt'), /Retirada/);
+});
+t('remover, desfazer e limite de estoque', async p => {
+  await p.goto(B + 'loja/tabuleiro-de-petiscos/'); for (let i = 0; i < 2; i++) await p.click('[data-q="1"]'); assert.ok(await p.isDisabled('[data-q="1"]')); await p.click('[data-pdp-add]'); await p.waitForSelector('#cart[open]');
+  await p.click('#cart [data-step="1"]'); assert.match(await p.innerText('.toast'), /Só temos 3/); assert.equal(await p.innerText('#cart output'), '3');
+  await p.click('#cart [data-rm]'); await p.waitForSelector('#cart .void'); await p.click('.toast button'); assert.equal(await p.innerText('#cart output'), '3');
+  await p.keyboard.press('Escape'); await p.waitForSelector('#cart', { state: 'hidden' });
+});
+t('loja: categoria, busca, ordem, URL e vazio', async p => {
+  await p.goto(B + 'loja/?categoria=camas'); assert.equal(await p.locator('.card').count(), 3); await p.click('[data-cat=""]'); await p.keyboard.press('/'); await p.keyboard.type('racao'); await p.waitForFunction(() => document.querySelectorAll('.card').length === 1); assert.ok(p.url().includes('q=racao'));
+  await p.fill('#q', 'zzzz'); await p.waitForSelector('[data-empty]:not([hidden])'); await p.click('[data-clear]'); await p.waitForFunction(() => document.querySelectorAll('.card').length === 18);
+  await p.selectOption('#sort', 'menor'); assert.equal(await p.locator('.card').first().getAttribute('data-id'), 'trio-de-bolinhas');
+  await p.locator('.card [data-add]').first().click(); await p.waitForSelector('.card .stepper'); await p.waitForTimeout(900); assert.ok(await p.locator('#cart').isHidden(), 'gaveta abriu sozinha na grade'); await p.locator('.card .stepper [data-step="-1"]').click(); await p.waitForSelector('.card .stepper', { state: 'detached' });
+});
+t('fidelidade: tamanhos e efeitos do mouse na home', async p => {
+  await p.setViewportSize({ width: 1440, height: 900 }); await p.goto(B); await p.waitForTimeout(3500);
+  const y = s => p.locator(s).evaluate(e => e.getBoundingClientRect().top), w = s => p.locator(s).evaluate(e => Math.round(e.getBoundingClientRect().width));
+  for (const [s, n] of [['.pet--l img', 441], ['.pet--c .pet__in img', 558], ['.pet--r img', 441], ['.hcard--l', 202], ['.hcard--r', 144]]) assert.ok(Math.abs(await w(s) - n) <= 2, s + ' mede ' + await w(s));
+  const c = await y('.pet--c'), l = await y('.pet--l'); await p.mouse.move(720, 480, { steps: 5 }); await p.waitForTimeout(900);
+  assert.ok(Math.abs(await y('.pet--c') - c + 14) < 1, 'o cachorro do meio não subiu 14px'); assert.ok(Math.abs(await y('.pet--l') - l - 8) < 1, 'o vizinho não desceu 8px');
+  assert.equal(await p.locator('.pet--c').evaluate(e => getComputedStyle(e, '::before').opacity), '1', 'balão não apareceu'); assert.equal(await p.locator('.hero__stage').getAttribute('data-spot'), 'on');
+  await p.mouse.move(80, 160, { steps: 5 }); await p.waitForTimeout(400); assert.ok(await p.locator('.hcard--l').evaluate(e => parseFloat(e.style.getPropertyValue('--ry')) < 0), 'cartão não inclinou');
+  await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(700); await p.mouse.wheel(0, -120); await p.waitForTimeout(700); await p.mouse.move(100, 48, { steps: 4 }); await p.waitForTimeout(1200);
+  assert.ok(await p.locator('.nb__all').isVisible(), 'vitrine da loja não abriu'); await p.mouse.move(1378, 46, { steps: 4 }); await p.waitForTimeout(1200); assert.ok(await p.locator('.nb__walink').isVisible(), 'QR não abriu');
+  await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(2500); const f = await p.locator('.fs--2').boundingBox();
+  await p.evaluate(() => { const s = document.querySelector('.fs--2'), r = s.getBoundingClientRect(), v = () => { const n = s.getBoundingClientRect(); window.maxFuga = Math.max(window.maxFuga || 0, Math.hypot(n.x - r.x, n.y - r.y)); requestAnimationFrame(v); }; v(); });
+  await p.mouse.move(f.x - 60, f.y + 50); await p.mouse.move(f.x + 40, f.y + 50, { steps: 3 }); await p.waitForTimeout(600); assert.ok(await p.evaluate(() => window.maxFuga) > 8, 'adesivo não fugiu do cursor');
+});
+t('kit, favoritos e busca do topo', async p => {
+  await p.goto(B + 'loja/'); await p.click('[data-kit]'); await p.waitForSelector('#cart[open]'); assert.equal(await p.textContent('[data-cart-count]'), '3'); await p.click('#cart [data-close]'); await p.waitForSelector('#cart', { state: 'hidden' });
+  await p.locator('.card .wishbtn').first().click(); await p.click('.header [data-act=wish]'); assert.equal(await p.locator('#wish .line').count(), 1); await p.click('#wish [data-close]'); await p.waitForSelector('#wish', { state: 'hidden' });
+  await p.goto(B); await p.click('.header [data-act=search]'); await p.keyboard.type('cama'); assert.ok(await p.locator('.searchbox__res a').count() >= 2);
+});
+t('conta: entrar, preencher checkout e apagar', async p => {
+  await p.goto(B + 'conta/'); await fill(p, { nome: 'Rui Sá', email: 'rui@x.com' }); await p.click('[data-login] [type=submit]'); assert.match(await p.innerText('h1'), /rui/); await buy(p); await p.goto(B + 'carrinho/'); assert.equal(await p.inputValue('#email'), 'rui@x.com');
+  await p.goto(B + 'conta/'); await p.click('[data-logout]'); assert.equal(await p.evaluate(() => localStorage.getItem('cp:user')), null);
+});
+t('contato: campo por assunto, erro e envio', async p => {
+  await p.goto(B + 'contato/'); await p.click('.topics label:nth-of-type(2)'); assert.ok(await p.isVisible('#pedido')); await fill(p, { nome: 'Ana', email: 'x' }); await p.click('[data-form=contact] [type=submit]'); assert.match(await p.textContent('#email-e'), /incompleto/);
+  await fill(p, { email: 'a@b.co', pedido: 'CP-12345', mensagem: 'Meu cachorro mandou um oi.' }); await p.click('[data-form=contact] [type=submit]'); await p.waitForSelector('[data-sent]:not([hidden])');
+});
+t('home: vídeo toca, pausa, newsletter e arrasto não navega', async p => {
+  await p.goto(B); await p.waitForSelector('html.motion'); await p.evaluate(() => scrollTo({ top: innerHeight + 10, behavior: 'instant' })); await p.waitForFunction(() => { const v = document.querySelector('video.on'); return v && v.currentTime > .2; }, null, { timeout: 9000 });
+  await p.click('[data-reel=toggle]'); assert.ok(await p.evaluate(() => [...document.querySelectorAll('video')].every(v => v.paused)));
+  await p.evaluate(() => { const f = document.querySelector('.fan__stage'); scrollTo({ top: f.getBoundingClientRect().top + scrollY - 150, behavior: 'instant' }); }); await p.waitForTimeout(1500);
+  const c = p.locator('.pola').first(), a = await c.boundingBox(); await p.mouse.move(a.x + 60, a.y + 90); await p.mouse.down(); await p.mouse.move(a.x + 200, a.y + 30, { steps: 8 }); const d = await c.boundingBox(); await p.mouse.up(); assert.ok(d.x - a.x > 60, 'foto não acompanhou o arrasto'); await p.waitForTimeout(300); assert.ok(!p.url().includes('loja'));
+  await p.fill('#news-e', 'a@b'); await p.press('#news-e', 'Enter'); assert.match(await p.textContent('#news-err'), /incompleto/); await p.fill('#news-e', 'a@b.co'); await p.press('#news-e', 'Enter'); await p.waitForSelector('.news form.ok');
+});
+t('celular: menu, próxima foto e barra de compra', async p => {
+  await p.goto(B); await p.click('[data-act=menu]'); assert.ok(await p.isVisible('#menu nav a')); await p.click('#menu [data-close]'); await p.waitForSelector('#menu', { state: 'hidden' }); const z = () => p.evaluate(() => [...document.querySelectorAll('.pola')].findIndex(c => c.style.zIndex === '9')); const one = await z(); await p.locator('[data-next]').scrollIntoViewIfNeeded(); await p.click('[data-next]'); await p.waitForTimeout(500); assert.notEqual(await z(), one);
+  await p.goto(B + 'loja/cama-nuvem/'); await p.evaluate(() => scrollTo({ top: document.querySelector('.rel').offsetTop, behavior: 'instant' })); await p.waitForSelector('.buybar.on');
+}, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+t('dados corrompidos no navegador não quebram', async p => { await p.addInitScript(() => { localStorage.setItem('cp:cart', '{x'); localStorage.setItem('cp:wish', '5'); localStorage.setItem('cp:last', '7'); localStorage.setItem('cp:orders', '{"a":1}'); localStorage.setItem('cp:user', '3'); }); for (const u of ['carrinho/', 'pedido/', 'conta/']) await p.goto(B + u); assert.ok(await p.isVisible('.ac')); });
+t('sem JavaScript o conteúdo aparece', async p => { await p.goto(B); assert.equal(await p.evaluate(() => 1).catch(() => 1), 1); assert.ok(await p.isVisible('#pack-h')); await p.goto(B + 'loja/'); assert.equal(await p.locator('.card').count(), 18); }, { javaScriptEnabled: false });
+t('movimento reduzido: tudo visível e vídeo parado', async p => { await p.goto(B); await p.waitForTimeout(500); assert.equal(await p.evaluate(() => [...document.querySelectorAll('[data-reveal]')].filter(e => getComputedStyle(e).opacity !== '1').length), 0); assert.ok(await p.evaluate(() => !document.documentElement.classList.contains('motion') && [...document.querySelectorAll('video')].every(v => v.paused))); }, { reducedMotion: 'reduce' });
+t('troca de página: só a foto clicada tem nome e a página não cai', async p => {
+  await p.goto(B + 'loja/'); const names = () => p.evaluate(() => [...document.querySelectorAll('*')].map(e => getComputedStyle(e).viewTransitionName).filter(n => n && n !== 'none' && n !== 'root'));
+  assert.deepEqual(await names(), []); await p.evaluate(() => addEventListener('click', e => e.preventDefault(), { once: true })); await p.locator('.card h3 a, .card a').first().dispatchEvent('click'); assert.deepEqual(await names(), ['product-image']);
+  await p.goto(B + 'loja/trio-de-bolinhas/'); assert.deepEqual(await names(), ['product-image']); await p.click('[data-pdp-now]'); await p.waitForURL('**/carrinho/'); await p.waitForTimeout(1500); assert.ok(await p.isVisible('[data-total]'));
+});
+for (const [h, on] of [['12', false], ['22', true]]) t(`cenário da home às ${h}h: ${on ? 'noite' : 'dia'}`, async p => {
+  await p.clock.setFixedTime(new Date(`2026-12-21T${h}:00:00`)); await p.goto(B); await p.waitForSelector('.reel__scene', { state: 'attached' }); assert.equal(await p.evaluate(() => document.querySelector('.reel__scene').classList.contains('is-night')), on);
+});
+t('celular: barra fixa finaliza a compra e o número é copiado', async p => {
+  await p.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async s => { window.copied = s; } } }); });
+  await p.goto(B + 'loja/trio-de-bolinhas/'); await p.click('[data-pdp-now]'); await p.waitForURL('**/carrinho/'); await p.check('[value=retirada]'); await fill(p, { nome: 'Ana', email: 'a@b.co', telefone: '1133334444' });
+  await p.evaluate(() => scrollTo(0, 0)); await p.waitForSelector('[data-cobar]:not([inert])'); assert.match(await p.innerText('[data-bar-total]'), /29,90/); await p.click('[data-cobar] button'); await p.waitForURL('**/pedido/');
+  const n = await p.innerText('.receipt__id code'); await p.click('[data-copy]'); assert.equal(await p.evaluate(() => window.copied), n); assert.match(await p.innerText('[data-copy]'), /copiado/);
+}, { viewport: { width: 390, height: 844 }, hasTouch: true });
+for (const m of [0, 1]) for (const u of PAGES) t(`axe ${m ? 'celular' : 'desktop'} /${u}`, async p => {
+  await p.goto(B + u); await p.waitForTimeout(400); await p.evaluate(axe); const r = await p.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })); assert.deepEqual(r.violations.map(v => `${v.id} x${v.nodes.length}: ${v.nodes[0].target} ${v.nodes[0].any[0]?.message ?? ''}`), []);
+}, { reducedMotion: 'reduce', ...(m ? { viewport: { width: 390, height: 844 } } : {}) });
+for (const w of [320, 375, 768, 1024, 1280, 1920]) t(`sem rolagem lateral em ${w}px`, async p => { for (const u of PAGES) { await p.goto(B + u, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(150); assert.ok(await p.evaluate(() => { scrollTo(200, 0); return scrollX === 0 && document.documentElement.scrollWidth <= innerWidth; }), u); } }, { viewport: { width: w, height: 800 } });
+for (const w of [320, 375, 390]) t(`carrinho cheio cabe em ${w}px`, async p => {
+  await p.addInitScript(() => localStorage.setItem('cp:cart', '[{"id":"casinha-aconchegante","qty":9},{"id":"corda-cabo-de-guerra","qty":1}]')); await p.goto(B + 'carrinho/'); await p.waitForSelector('.co .line');
+  assert.deepEqual(await p.evaluate(() => { const lim = document.querySelector('.co__g').getBoundingClientRect().right + 1; return [...document.querySelectorAll('.co__g *')].filter(e => e.getClientRects().length && e.getBoundingClientRect().right > lim).map(e => e.className || e.tagName); }), []);
+}, { viewport: { width: w, height: 800 } });
+t('links internos, imagens, h1 único e metadados', async p => {
+  const seen = new Set(), q = [B]; while (q.length) { const u = q.pop(); if (seen.has(u)) continue; seen.add(u); const r = await p.request.get(u); assert.equal(r.status(), 200, u); if (!(r.headers()['content-type'] || '').includes('html')) continue; const h = await r.text(); assert.equal((h.match(/<h1/g) || []).length, u.endsWith('/carrinho/') ? 2 : 1, 'h1 em ' + u); /* carrinho: vazio ou cheio, nunca os dois à vista */ assert.ok(/<meta name="description" content="[^"]{20,}/.test(h), u); for (const m of h.matchAll(/(?:href|src)="([^"#]+?)(?:#[^"]*)?"/g)) { const x = new URL(m[1].replace(/&amp;/g, '&'), u); if (x.href.startsWith(B)) { x.search = ''; q.push(x.href); } } } console.log('   ', seen.size, 'URLs conferidas');
+});
+
+const only = process.argv[2]; const list = T.filter(x => !only || x[0].includes(only)); let fail = 0, i = 0;
+await Promise.all(Array.from({ length: +process.env.ABAS || 6 }, async () => { while (i < list.length) { const [n, f, o] = list[i++], c = await b.newContext({ viewport: { width: 1440, height: 900 }, ...o }), p = await c.newPage(), er = []; p.setDefaultTimeout(8000); p.on('pageerror', e => !/Skipped ViewTransition due to document being hidden/.test(e.message) && er.push(e.message)); /* aviso do Firefox: o teste roda em aba de fundo */ p.on('console', m => m.type() === 'error' && !/404|Skipped ViewTransition due to document being hidden/.test(m.text()) && er.push(m.text())); try { await f(p); assert.deepEqual(er, []); console.log('ok  ', n); } catch (e) { fail++; console.log('FALHOU', n, '\n      ', e.message.split('\n').slice(0, 14).join('\n       ')); } await c.close(); } }));
+await b.close(); console.log(`\n${list.length - fail}/${list.length} passaram`); process.exit(fail ? 1 : 0);

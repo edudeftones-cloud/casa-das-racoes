@@ -1,0 +1,54 @@
+{
+  "demo": true,
+  "marca": "Casa das Rações",
+  "slogan": "Pet shop e clínica veterinária em Caiapônia. Plantão 24 horas, todos os dias.",
+  "mascote": "pessoal da Casa",
+  "hashtag": "#casadasracoescpa",
+  "url": "https://edudeftones-cloud.github.io/casa-das-racoes/",
+  "basePath": "/casa-das-racoes/",
+  "email": "contato@casadasracoes.example",
+  "emailPedidos": "pedidos@casadasracoes.example",
+  "whatsapp": "5564932488797",
+  "formEndpoint": "",
+  "endereco": {
+    "rua": "Av. do Comércio, 613",
+    "bairro": "St. Vila José",
+    "cidade": "Caiapônia",
+    "uf": "GO",
+    "cep": "75850-000",
+    "lat": -16.9567,
+    "lng": -51.8103
+  },
+  "horario": {
+    "fuso": "America/Sao_Paulo",
+    "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "abre": 8,
+    "fecha": 18,
+    "texto": "Loja de segunda a sábado, das 8h às 18h. Plantão veterinário 24h todos os dias"
+  },
+  "entrega": {
+    "frete": 800,
+    "gratisAcimaDe": 15000
+  },
+  "redes": {
+    "instagram": "https://www.instagram.com/casadasracoescpa/"
+  },
+  "passeios": [],
+  "veterinarios": [
+    {
+      "nome": "Dr. João Vicente",
+      "crmv": "CRMV-GO 08270"
+    },
+    {
+      "nome": "Dra. Paula",
+      "crmv": ""
+    }
+  ]
+}

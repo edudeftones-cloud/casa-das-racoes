@@ -1,0 +1,7 @@
+[
+  {"id":"petiscos","nome":"ração & petiscos","cor":"green","sticker":"camera","foto":"products_peanut-butter-bites"},
+  {"id":"brinquedos","nome":"brinquedos","cor":"lightblue","sticker":"phone","foto":"products_rope-tug-bundle","vitrine":["corda-cabo-de-guerra","tabuleiro-de-petiscos","turma-do-barulho","trio-de-bolinhas"]},
+  {"id":"camas","nome":"caminhas","cor":"orange","sticker":"smiley","foto":"products_cozy-dog-house"},
+  {"id":"passeio","nome":"passeio & viagem","cor":"maroon","sticker":"watch","foto":"products_adventure-harness"},
+  {"id":"banho","nome":"banho & cuidado","cor":"pink","sticker":"heart","foto":"products_paw-balm-duo","vitrine":["balsamo-de-patinhas","kit-banho-gentil","toalha-spa"]}
+]

@@ -1,0 +1,401 @@
+{
+ "about_happy-dog": {
+  "w": 1200,
+  "h": 797,
+  "widths": [
+   320,
+   640,
+   1080
+  ]
+ },
+ "hero-centro": {
+  "w": 977,
+  "h": 918,
+  "widths": [
+   320,
+   480,
+   900
+  ]
+ },
+ "hero-dir": {
+  "w": 870,
+  "h": 529,
+  "widths": [
+   320,
+   480,
+   870
+  ]
+ },
+ "hero-esq": {
+  "w": 870,
+  "h": 455,
+  "widths": [
+   320,
+   480,
+   870
+  ]
+ },
+ "home_flowers": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "home_play": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "home_sunglasses": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "pack_1": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "pack_2": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "pack_3": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "pack_4": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "pack_5": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "pack_6": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "pets_golden-tulipa": {
+  "w": 1200,
+  "h": 1929,
+  "widths": [
+   320,
+   640,
+   1080
+  ]
+ },
+ "pets_moon-dog": {
+  "w": 1104,
+  "h": 1472,
+  "widths": [
+   320,
+   640,
+   1080
+  ]
+ },
+ "pets_pug-jaqueta": {
+  "w": 1200,
+  "h": 1668,
+  "widths": [
+   320,
+   640,
+   1080
+  ]
+ },
+ "poster-beach-trot": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "poster-golden-run": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "poster-jack-russell": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "poster-marsh-sniff": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "poster-puppy-toy": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "poster-river-play": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "products_adventure-harness": {
+  "w": 1200,
+  "h": 1201,
+  "widths": [
+   320,
+   640,
+   1080
+  ]
+ },
+ "products_ceramic-slow-bowl": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_cloud-nine-bed": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_cozy-dog-house": {
+  "w": 1200,
+  "h": 1800,
+  "widths": [
+   320,
+   640,
+   1080
+  ]
+ },
+ "products_dental-chew-pack": {
+  "w": 1200,
+  "h": 1201,
+  "widths": [
+   320,
+   640,
+   1080
+  ]
+ },
+ "products_everyday-leash": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   320,
+   640,
+   800
+  ]
+ },
+ "products_fetch-ball-trio": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_grooming-kit": {
+  "w": 1200,
+  "h": 1802,
+  "widths": [
+   320,
+   640,
+   1080
+  ]
+ },
+ "products_paw-balm-duo": {
+  "w": 1200,
+  "h": 1199,
+  "widths": [
+   320,
+   640,
+   1080
+  ]
+ },
+ "products_peanut-butter-bites": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_peanut-butter-bites-2": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_puddle-proof-raincoat": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_puzzle-feeder-pro": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_puzzle-feeder-pro-2": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_quick-dry-spa-towel": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_rope-tug-bundle": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_rope-tug-bundle-2": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_snuggle-travel-blanket": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_squeaky-friends-set": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_squeaky-friends-set-2": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_superfood-kibble": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_superfood-kibble-2": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ },
+ "products_woven-basket-bed": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   320,
+   640,
+   1000
+  ]
+ }
+}
