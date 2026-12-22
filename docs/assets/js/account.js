@@ -1,5 +1,5 @@
-import { $, site, db, getUser, renderUser, bindForm, toast } from './core.js?v=ffe8e9d5';
-import { money, orderText, waLink, esc, validators as V } from './logic.js?v=ffe8e9d5';
+import { $, site, db, getUser, renderUser, bindForm, toast } from './core.js?v=ce363e22';
+import { money, orderText, waLink, esc, validators as V } from './logic.js?v=ce363e22';
 const form = $('[data-login]'), box = $('[data-logged]'), empty = $('[data-orders]').innerHTML;
 function draw() {
   const u = getUser(), orders = [].concat(db.get('orders', [])).filter(o => o && Array.isArray(o.itens));

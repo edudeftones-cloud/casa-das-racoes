@@ -1,6 +1,6 @@
 // Efeitos da home. Tudo é opcional: sem GSAP ou com movimento reduzido, a página segue completa.
-import { $, $$, calm, lenis, site } from './core.js?v=ffe8e9d5';
-import { agendaText, isoDay, waLink } from './logic.js?v=ffe8e9d5';
+import { $, $$, calm, lenis, site } from './core.js?v=ce363e22';
+import { agendaText, isoDay, waLink } from './logic.js?v=ce363e22';
 const { gsap, ScrollTrigger, Draggable, InertiaPlugin } = window, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const motion = !calm && gsap && ScrollTrigger, play = motion && fine;
 if (motion) gsap.registerPlugin(ScrollTrigger, Draggable, InertiaPlugin);

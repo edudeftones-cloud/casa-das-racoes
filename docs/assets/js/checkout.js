@@ -1,5 +1,5 @@
-import { $, root, site, getCart, cartTotals, clearCart, syncLines, ICON, bindForm, product, getUser, db, send } from './core.js?v=ffe8e9d5';
-import { money, validators as V, maskCep, maskPhone, waLink, orderText } from './logic.js?v=ffe8e9d5';
+import { $, root, site, getCart, cartTotals, clearCart, syncLines, ICON, bindForm, product, getUser, db, send } from './core.js?v=ce363e22';
+import { money, validators as V, maskCep, maskPhone, waLink, orderText } from './logic.js?v=ce363e22';
 const form = $('[data-co-form]'), place = $('[data-place]'), err = $('[data-co-err]'); let sending = false; const bar = $('[data-cobar]');
 const pickup = () => form.modo.value === 'retirada';
 function draw() {

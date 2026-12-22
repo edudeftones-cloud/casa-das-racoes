@@ -16,6 +16,14 @@
           "docs/**"
         ],
         "createdAt": "2026-12-22T21:18:26.963Z"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "**/casa-das-racoes/site/docs/**"
+        ],
+        "createdAt": "2026-12-22T21:26:43.484Z"
       }
     ]
   }

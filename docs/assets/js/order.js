@@ -1,5 +1,5 @@
-import { $, site, root, db, product, photo, ICON } from './core.js?v=ffe8e9d5';
-import { money, orderText, waLink, esc } from './logic.js?v=ffe8e9d5';
+import { $, site, root, db, product, photo, ICON } from './core.js?v=ce363e22';
+import { money, orderText, waLink, esc } from './logic.js?v=ce363e22';
 const o = db.get('last', null), box = $('[data-order]');
 if (o && Array.isArray(o.itens)) {
   const who = esc(String(o.nome).trim().split(/\s+/)[0]), wa = esc(waLink(site.whatsapp, orderText(o, site.marca)));

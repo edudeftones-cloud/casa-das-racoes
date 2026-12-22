@@ -1,6 +1,6 @@
 // Loja: categoria, busca e ordem ficam na URL, então o link pode ser compartilhado.
-import { $, $$, products, add, open, calm } from './core.js?v=ffe8e9d5';
-import { filterProducts } from './logic.js?v=ffe8e9d5';
+import { $, $$, products, add, open, calm } from './core.js?v=ce363e22';
+import { filterProducts } from './logic.js?v=ce363e22';
 const grid = $('[data-grid]'), q = $('#q'), sort = $('#sort'), tiles = $$('[data-cat]'), all = [...grid.children], cards = new Map($$('.card').map(c => [c.dataset.id, c]));
 // Moldura que desliza até a categoria escolhida
 const ring = document.createElement('i'); ring.className = 'tiles__ring'; $('.tiles').prepend(ring);

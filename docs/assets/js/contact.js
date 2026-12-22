@@ -1,5 +1,5 @@
-import { $, $$, root, site, bindForm, send, getUser, calm, pawSvg } from './core.js?v=ffe8e9d5';
-import { isOpen, validators as V, waLink } from './logic.js?v=ffe8e9d5';
+import { $, $$, root, site, bindForm, send, getUser, calm, pawSvg } from './core.js?v=ce363e22';
+import { isOpen, validators as V, waLink } from './logic.js?v=ce363e22';
 const st = $('[data-status]'), h = site.horario, tick = () => { const on = isOpen(h); st.classList.toggle('on', on); $('span', st).textContent = on ? `aberto agora · fechamos às ${h.fecha}h` : `fechado agora · ${h.texto.toLowerCase()}`; }; tick(); setInterval(tick, 60000);
 
 const form = $('[data-form=contact]'), body = $('[data-form-body]'), sent = $('[data-sent]'), msg = form.mensagem, ph = { geral: 'Conta pra gente…', banho: 'Nome e porte do bicho, e o melhor dia.', consulta: 'O que o bicho está sentindo? Desde quando?', pedido: 'O que aconteceu com o pedido?', produto: 'Qual produto procura? Para qual bicho?' };

@@ -60,7 +60,7 @@ em.word { letter-spacing: -.03em }
   .pet::before { content: attr(data-says) / ""; position: absolute; z-index: 12; top: 2%; right: 16%; padding: .55em .9em; border-radius: 999px 999px 999px 4px; background: #fff; color: var(--forest); font: 600 clamp(13px, 1.1vw, 17px)/1 var(--display); box-shadow: 0 8px 24px -10px rgb(60 30 10 / .45); pointer-events: none; opacity: 0; scale: .6; translate: 0 10px; transform-origin: 0 100%; transition: opacity .2s var(--out), scale .3s var(--spring), translate .3s var(--spring) }
   .pet--c::before { top: 34%; right: 5% } .pet--r::before { right: auto; left: 14%; border-radius: 999px 999px 4px 999px; transform-origin: 100% 100% }
   /* Halo que acompanha o cursor */
-  .hero__stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgb(230 250 185 / .85), rgb(230 250 185 / 0) 65%); opacity: 0; transition: opacity var(--slow) var(--out) }
+  .hero__stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgb(242 220 144 / .85), rgb(242 220 144 / 0) 65%); opacity: 0; transition: opacity var(--slow) var(--out) }
   .hero__stage[data-spot]::before { opacity: 1 }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -88,7 +88,7 @@ em.word { letter-spacing: -.03em }
 /* Barra que aparece ao rolar para cima */
 .nb { position: fixed; inset: 0 0 auto; z-index: 45; display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; color: var(--ink); transition: color .5s, transform .3s var(--out), opacity .35s, visibility .35s }
 .nb.on-dark { color: var(--bg) }
-.nb::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(248 242 226 / .78); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 rgb(26 26 26 / .06); transition: background-color .3s }
+.nb::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(248 242 226 / .78); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 rgb(46 28 16 / .06); transition: background-color .3s }
 .nb.on-dark::before { background: rgb(17 17 17 / .28) }
 .js .nb:not(.is-past), html:not(.js) .nb { opacity: 0; visibility: hidden }
 .nb.is-away { transform: translateY(-110%) }
@@ -131,7 +131,7 @@ em.word { letter-spacing: -.03em }
 @keyframes oval { to { stroke-dashoffset: 0 } }
 /* Cenário desenhado: fica por baixo do vídeo, de dia ou de noite conforme o relógio. */
 .reel__scene { overflow: hidden; --sky: 0px; --clouds: 0px; --hills: 0px; --ground: 0px } .reel__scene > * { position: absolute }
-.scene__sky { inset: 0; translate: 0 var(--sky) } .scene__sun { position: absolute; top: 12%; right: 14%; width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff6cf, var(--orange) 130%); box-shadow: 0 0 60px 18px rgb(245 105 60 / .35) }
+.scene__sky { inset: 0; translate: 0 var(--sky) } .scene__sun { position: absolute; top: 12%; right: 14%; width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff6cf, var(--orange) 130%); box-shadow: 0 0 60px 18px rgb(242 106 27 / .35) }
 .scene__star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0 }
 .scene__clouds { inset: 0 0 45%; translate: 0 var(--clouds) } .scene__clouds i { position: absolute; top: 16%; left: -18%; width: 150px; height: 42px; border-radius: 100px; background: rgb(255 255 255 / .92); animation: cloud 46s linear infinite } .scene__clouds i::before, .scene__clouds i::after { content: ""; position: absolute; top: -55%; left: 12%; width: 55%; height: 150%; border-radius: 50%; background: inherit } .scene__clouds i::after { top: -40%; left: auto; right: 14%; width: 42%; height: 130% }
 .scene__clouds i:nth-child(2) { top: 30%; left: -30%; width: 110px; height: 32px; opacity: .85; animation-duration: 62s; animation-delay: -12s } .scene__clouds i:nth-child(3) { top: 8%; left: -25%; width: 190px; height: 52px; animation-duration: 78s; animation-delay: -30s } .scene__clouds i:nth-child(4) { top: 40%; left: -20%; width: 90px; height: 26px; opacity: .7; animation-duration: 54s; animation-delay: -20s }
@@ -175,7 +175,7 @@ em.word { letter-spacing: -.03em }
   .motion .hw__loop { display: block; position: absolute; left: 20.5%; bottom: calc(100% + 3.4vw); width: 36.8vw; max-width: none } .motion .hw__loop--2 { left: calc(100% + 6vw); top: 55%; bottom: auto; width: 13vw; rotate: 60deg }
   .motion .hw__s { display: block; rotate: none; translate: -50% 0; bottom: auto; right: auto } .motion .hw__s--1 { left: 17.5%; top: -10.55vw; width: 9.3vw } .motion .hw__s--2 { left: 50%; top: 92%; width: 11.62vw } .motion .hw__s--3 { left: 79%; top: -12.75vw; width: 12.4vw }
   .motion .hw__copy { position: absolute; left: 8vw; top: calc(50% + 16vw); margin: 0; max-width: 30.5em; line-height: 1.4; text-align: left }
-  .motion .hw__bar { display: block; position: absolute; inset: auto 8vw 24px; height: 2px; border-radius: 2px; background: rgb(230 250 185 / .2) } .hw__bar i { position: absolute; inset: 0; background: currentColor; transform: scaleX(var(--p, 0)); transform-origin: 0 0 } .hw__bar .paw { position: absolute; left: calc(var(--p, 0) * 100%); top: -10px; width: 22px; margin-left: -11px; rotate: calc(var(--p, 0) * 360deg) }
+  .motion .hw__bar { display: block; position: absolute; inset: auto 8vw 24px; height: 2px; border-radius: 2px; background: rgb(242 220 144 / .2) } .hw__bar i { position: absolute; inset: 0; background: currentColor; transform: scaleX(var(--p, 0)); transform-origin: 0 0 } .hw__bar .paw { position: absolute; left: calc(var(--p, 0) * 100%); top: -10px; width: 22px; margin-left: -11px; rotate: calc(var(--p, 0) * 360deg) }
 }
 @media (min-width: 1025px) and (max-height: 760px) { .motion .hw__copy { top: auto; bottom: 48px } }
 
@@ -194,7 +194,7 @@ em.word { letter-spacing: -.03em }
 .fan__cards { position: relative; z-index: 1; height: 100% }
 .pola { position: absolute; left: 50%; top: 1.2rem; width: var(--cw); margin-left: calc(var(--cw) / -2); z-index: calc(5 - var(--i)); --rot: calc((var(--i) - 2) * 5deg); touch-action: pan-y }
 .pola__tilt { position: relative; rotate: calc(var(--rot) * .5); transition: translate .3s var(--out), rotate .3s var(--out) }
-.pola a { display: block; padding: 8px 8px 0; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 14px 34px rgb(26 26 26 / .16); cursor: grab; -webkit-user-drag: none; user-select: none; transition: box-shadow .3s var(--out) } .pola a:active { cursor: grabbing }
+.pola a { display: block; padding: 8px 8px 0; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 14px 34px rgb(46 28 16 / .16); cursor: grab; -webkit-user-drag: none; user-select: none; transition: box-shadow .3s var(--out) } .pola a:active { cursor: grabbing }
 .pola img { width: 100%; aspect-ratio: .8; object-fit: cover; border-radius: 8px; pointer-events: none }
 .pola b { display: flex; align-items: center; justify-content: space-between; gap: .4rem; padding: .75rem .3rem .65rem; font: 750 1rem/1.2 var(--display) } .pola b .icon { width: 1em; height: 1em; transition: translate .2s var(--out) }
 .pola__tag { position: absolute; top: -.9rem; left: -.4rem; z-index: 2; width: max-content; max-width: calc(var(--cw) * .74); padding: .4rem .75rem .3rem; border-radius: 3px; rotate: -4deg; font: 700 clamp(.75rem, .65rem + .25vw, .88rem)/1.25 var(--display); text-align: center; box-shadow: 0 2px 6px rgb(0 0 0 / .12); pointer-events: none } .pola:nth-child(3) .pola__tag { rotate: 3deg }
@@ -276,8 +276,8 @@ em.word { letter-spacing: -.03em }
 
 @media (hover: hover) and (pointer: fine) {
   .nb__item:hover { transform: translateX(4px) } .nb__item:hover b { color: #b93e12 } .nb__all:hover { background: var(--orange); color: #000; transform: translateY(-3px); box-shadow: 0 12px 24px rgb(0 0 0 / .18) }
-  .reel__ctl > button:hover { background: rgb(255 255 255 / .2); border-color: rgb(255 255 255 / .7); transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 26px rgb(232 106 16 / .28) } .reel__seg button:hover::before, .reel__seg button:hover i { height: 6px }
-  .pola:hover { z-index: 20 } .pola:hover .pola__tilt { translate: 0 -14px; rotate: calc(var(--rot) * .4) } .pola:hover a { box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 24px 48px rgb(26 26 26 / .22) } .pola:hover b .icon { translate: 3px 0 }
+  .reel__ctl > button:hover { background: rgb(255 255 255 / .2); border-color: rgb(255 255 255 / .7); transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 26px rgb(224 90 18 / .28) } .reel__seg button:hover::before, .reel__seg button:hover i { height: 6px }
+  .pola:hover { z-index: 20 } .pola:hover .pola__tilt { translate: 0 -14px; rotate: calc(var(--rot) * .4) } .pola:hover a { box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 24px 48px rgb(46 28 16 / .22) } .pola:hover b .icon { translate: 3px 0 }
   .picks__arrow:not(:disabled):hover { background: var(--ink); color: #fff } .picks__arrow:not(:disabled):active { translate: 0 1px } .pick:hover .pick__img img { scale: 1.06 } .pick__add:hover { background: var(--ink); color: #fff }
   .aisle:hover { z-index: 10; rotate: 0deg; translate: 0 calc(var(--d, 0px) - 1rem); box-shadow: 0 22px 44px rgb(0 0 0 / .22) } .aisle:hover .pill .icon { rotate: 45deg } .aisle li a:hover span { text-decoration-color: currentColor }
   .photo:hover { rotate: 0deg; translate: 0 -6px } .brands__pause:hover { background: var(--ink); color: #fff }
@@ -285,7 +285,7 @@ em.word { letter-spacing: -.03em }
 }
 @media (max-width: 1199px) {
   .aisles__row { --aw: min(78vw, 320px); justify-content: flex-start; gap: 14px; padding: 3.25rem 20px 1.25rem; margin-inline: -20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none } .aisle { min-height: 0; --d: 0px !important; --t: -1.2deg !important; scroll-snap-align: start } .aisle:nth-child(even) { --t: 1.2deg !important } .aisle + .aisle { margin-left: 0 } .aisle__st { top: -2.1rem; right: .25rem }
-  .dots { display: flex; justify-content: center; gap: 20px; margin: 0 0 1.5rem } .dots i { width: 8px; height: 8px; border-radius: 9px; background: rgb(26 26 26 / .45); transition: width .3s var(--out), background .3s } .dots i.on { width: 22px; background: var(--green) } .dots .dot--1.on { background: var(--royal) } .dots .dot--2.on { background: var(--orange) } .dots .dot--3.on { background: var(--maroon) } .dots .dot--4.on { background: #b25cc4 }
+  .dots { display: flex; justify-content: center; gap: 20px; margin: 0 0 1.5rem } .dots i { width: 8px; height: 8px; border-radius: 9px; background: rgb(46 28 16 / .45); transition: width .3s var(--out), background .3s } .dots i.on { width: 22px; background: var(--green) } .dots .dot--1.on { background: var(--royal) } .dots .dot--2.on { background: var(--orange) } .dots .dot--3.on { background: var(--maroon) } .dots .dot--4.on { background: #b25cc4 }
 }
 @media (max-width: 1024px) { .aisles__h h2 { font-size: clamp(3rem, 8vw, 6rem) } .aisles__h { margin-bottom: 40px } .nb__side--r { display: none } .nb__menu { display: grid; place-items: center; width: 44px; height: 44px } .nb__menu .icon { width: 28px; height: 28px } .nb__box { display: none } }
 @media (max-width: 899px) { .bigfoot__cols { flex-direction: column; gap: 36px } .brands { gap: 32px } .brands__l h2 { font-size: 2.9rem; margin-right: 0 } }

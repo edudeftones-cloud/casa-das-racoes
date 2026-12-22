@@ -71,7 +71,7 @@ em.g { color: var(--maroon) }
 .btn .icon { transition: transform .35s var(--spring) }
 .btn:active { transform: translateY(-1px) scale(.98) }
 .btn--ink { --b: var(--ink) } .btn--white { --b: #fff; --f: var(--cta) } .btn--lime { --b: var(--lime); --f: var(--ink) }
-.btn--line { --b: transparent; --f: var(--ink); box-shadow: inset 0 0 0 1.5px rgb(26 26 26 / .28) }
+.btn--line { --b: transparent; --f: var(--ink); box-shadow: inset 0 0 0 1.5px rgb(46 28 16 / .28) }
 .btn--sm { min-height: 36px; padding: .5rem 1.1rem; font-size: .875rem }
 .btn--full { width: 100% }
 .btn:has(.btn__ok) > :not(.btn__ok) { display: none }
@@ -226,14 +226,14 @@ dialog::backdrop { background: rgb(17 24 39 / .4); animation: fade .3s }
   .js .in .underline path, .js .ul.in .underline path { stroke-dashoffset: 0 }
 }
 @media (hover: hover) {
-  .btn:hover { transform: translateY(-3px) scale(1.02); background: var(--h, #a8440a); box-shadow: 0 12px 26px rgb(232 106 16 / .28) } .btn--ink { --h: #000 } .btn--lime { --h: #fff } .btn--white { --h: #fff }
+  .btn:hover { transform: translateY(-3px) scale(1.02); background: var(--h, #a8440a); box-shadow: 0 12px 26px rgb(224 90 18 / .28) } .btn--ink { --h: #000 } .btn--lime { --h: #fff } .btn--white { --h: #fff }
   .btn--line { --h: var(--forest) } .btn--line:hover { --f: #fff; transform: translateY(-2px); box-shadow: 0 8px 18px rgb(60 30 10 / .14) }
   .ibtn:not(:disabled):hover { background: var(--forest); color: #fff; transform: translateY(-2px) rotate(-6deg); box-shadow: 0 8px 18px rgb(60 30 10 / .18) } .ibtn--hot:not(:disabled):hover { background: #d45e0d } .ibtn--user:not(:disabled):hover { background: #fff; transform: translateY(-2px) }
   .logo:hover .paw { transform: rotate(-18deg) scale(1.12) }
   .nav > a:hover { color: var(--forest) } .nav > a:hover::after { transform: none }
   .acct__menu > :is(a, button):hover, .searchbox__res a:hover { background: var(--bg) }
   .acct__menu .acct__cta:hover { background: var(--ink) }
-  .stepper button:hover { background: var(--forest); color: #fff } .line__rm:hover { color: var(--accent); background: rgb(232 106 16 / .1) }
+  .stepper button:hover { background: var(--forest); color: #fff } .line__rm:hover { color: var(--accent); background: rgb(224 90 18 / .1) }
   .foot li a:hover, .foot p > a:hover { color: var(--lime) }
   .foot .social a:hover { color: var(--lime); transform: translateY(-3px) rotate(-6deg) }
 }
