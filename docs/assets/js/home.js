@@ -1,6 +1,6 @@
 // Efeitos da home. Tudo é opcional: sem GSAP ou com movimento reduzido, a página segue completa.
-import { $, $$, calm, lenis, site } from './core.js?v=ce363e22';
-import { agendaText, isoDay, waLink } from './logic.js?v=ce363e22';
+import { $, $$, calm, lenis, site } from './core.js?v=d1b3152d';
+import { agendaText, isoDay, waLink } from './logic.js?v=d1b3152d';
 const { gsap, ScrollTrigger, Draggable, InertiaPlugin } = window, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const motion = !calm && gsap && ScrollTrigger, play = motion && fine;
 if (motion) gsap.registerPlugin(ScrollTrigger, Draggable, InertiaPlugin);
@@ -148,7 +148,7 @@ if (motion) {
 
   // Adesivos do rodapé brotam e depois fogem do cursor
   const fs = $$('.fs'), tilt = [-14, 6, 10, -4, 10, 5];
-  gsap.fromTo(fs, { scale: 0, opacity: 0, transformOrigin: '50% 100%', rotation: i => tilt[i] }, { scale: 1, opacity: 1, rotation: i => tilt[i] * .7, duration: .7, ease: 'back.out(1.7)', stagger: .12, scrollTrigger: { trigger: '.bigfoot__logo', start: 'top 80%', toggleActions: 'play none none reverse' } });
+  gsap.fromTo(fs, { scale: 0, opacity: 0, transformOrigin: '50% 100%', rotation: i => tilt[i] }, { scale: 1, opacity: 1, rotation: i => tilt[i] * .7, duration: .7, ease: 'back.out(1.7)', stagger: .12, scrollTrigger: { trigger: '.bigfoot__logo', start: 'top bottom', toggleActions: 'play none none reverse' } });
   if (fine) { let px = 0, py = 0; addEventListener('pointermove', e => {
     const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY; if (Math.hypot(dx, dy) <= 3 || bigfoot.getBoundingClientRect().top > innerHeight) return;
     fs.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); if (d >= 180 || !r.width || +gsap.getProperty(s, 'opacity') < 1) return; const f = 1 - d / 180, lim = v => Math.max(-55, Math.min(55, v)), x = lim(4 * dx * f), y = lim(4 * dy * f), b = tilt[i] * .7;
