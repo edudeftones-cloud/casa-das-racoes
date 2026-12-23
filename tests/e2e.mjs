@@ -113,6 +113,23 @@ t('agendamento abre o WhatsApp certo', async p => {
 t('emergência: ligar aparece sem rolar no celular', async p => {
   await p.goto(B + 'emergencia/'); const b = await p.locator('main a[href^="tel:"]').first().boundingBox(); assert.ok(b.y > 0 && b.y + b.height <= 667, JSON.stringify(b));
 }, CEL);
+for (const w of [320, 375, 390]) t(`barra de contato em ${w}px`, async p => {
+  for (const u of PAGES) {
+    await p.goto(B + u, { waitUntil: 'domcontentloaded' }); if (u === 'carrinho/') { assert.equal(await p.locator('.barra').count(), 0); continue; }
+    await p.waitForSelector('.barra'); if (await p.locator('.sos').count()) assert.ok(await p.locator('.sos').isHidden(), 'sos em ' + u);
+    const i = await p.locator('.barra a').evaluateAll(l => l.map(e => [e.innerText.trim(), e.getBoundingClientRect().height, e.scrollWidth <= e.clientWidth])); assert.deepEqual(i.map(x => x[0]), ['Ligar', 'WhatsApp', 'Agendar']); assert.ok(i.every(x => x[1] >= 48 && x[2]), u + JSON.stringify(i));
+    const r = await p.evaluate(async () => { scrollTo({ top: 1e6, behavior: 'instant' }); await new Promise(f => setTimeout(f, 250)); scrollTo({ top: 1e6, behavior: 'instant' }); return [Math.max(...[...document.querySelectorAll('footer a')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect().bottom)), document.querySelector('.barra').getBoundingClientRect().top]; }); assert.ok(r[0] <= r[1], u + ' coberto: ' + r);
+  }
+}, { viewport: { width: w, height: 740 }, isMobile: true, hasTouch: true });
+t('barra some ao digitar e sobe a barra de compra', async p => {
+  await p.goto(B); await p.focus('#pet'); await p.waitForSelector('.barra', { state: 'hidden' }); await p.evaluate(() => document.activeElement.blur()); await p.waitForSelector('.barra');
+  await p.goto(B + 'loja/cama-nuvem/'); await p.evaluate(() => scrollTo({ top: document.querySelector('.rel').offsetTop, behavior: 'instant' })); await p.waitForSelector('.buybar.on'); await p.waitForTimeout(600);
+  const y = await p.evaluate(() => [document.querySelector('.buybar').getBoundingClientRect().bottom, document.querySelector('.barra').getBoundingClientRect().top]); assert.ok(y[0] <= y[1], String(y));
+}, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+t('computador: botão flutuante leva à emergência', async p => {
+  await p.goto(B); assert.ok(await p.locator('.barra').isHidden()); await p.click('.sos'); await p.waitForURL('**/emergencia/'); assert.equal(await p.locator('.sos').count(), 0);
+  await p.evaluate(() => document.querySelector('main a[href^="tel:"]').addEventListener('click', e => e.preventDefault())); await p.click('main a[href^="tel:"]'); assert.match(await p.innerText('.toast'), /99324-8797/);
+});
 for (const m of [0, 1]) for (const u of PAGES) t(`axe ${m ? 'celular' : 'desktop'} /${u}`, async p => {
   await p.goto(B + u); await p.waitForTimeout(400); await p.evaluate(axe); const r = await p.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })); assert.deepEqual(r.violations.map(v => `${v.id} x${v.nodes.length}: ${v.nodes[0].target} ${v.nodes[0].any[0]?.message ?? ''}`), []);
 }, { reducedMotion: 'reduce', ...(m ? { viewport: { width: 390, height: 844 } } : {}) });

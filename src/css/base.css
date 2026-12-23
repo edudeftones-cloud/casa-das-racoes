@@ -191,7 +191,7 @@ dialog::backdrop { background: rgb(17 24 39 / .4); animation: fade .3s }
 .mmenu nav a { display: block; padding: .35rem 0; font: 800 clamp(2.8rem, 14vw, 4.2rem)/1.05 var(--display); letter-spacing: -.025em }
 .mmenu__search { display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem; padding: .9rem 1.2rem; border-radius: 99px; background: #fff; font-weight: 600 }
 .mmenu > .sticker { position: absolute; top: 90px; right: 24px; width: 100px; transform: rotate(12deg) }
-.toasts { position: fixed; left: 50%; bottom: 24px; z-index: 90; display: grid; gap: .5rem; width: max-content; max-width: calc(100vw - 24px); transform: translateX(-50%); pointer-events: none }
+.toasts { position: fixed; left: 50%; bottom: calc(24px + var(--barra)); z-index: 90; display: grid; gap: .5rem; width: max-content; max-width: calc(100vw - 24px); transform: translateX(-50%); pointer-events: none }
 .toast { display: flex; align-items: center; gap: 1rem; padding: .75rem 1.2rem; background: var(--ink); color: #fff; border-radius: 99px; font-weight: 500; font-size: .9375rem; box-shadow: var(--shadow); pointer-events: auto; animation: rise .4s var(--spring) }
 .toast button { padding: .3rem .2rem; color: var(--lime); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
 @keyframes rise { from { opacity: 0; transform: translateY(20px) scale(.95) } }
@@ -281,3 +281,15 @@ dialog::backdrop { background: rgb(17 24 39 / .4); animation: fade .3s }
 .vets li { display: flex; align-items: center; gap: .9rem }
 .vets__av { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--lime) } .vets__av .paw { width: 26px; color: var(--royal) }
 .vets b { display: block; font: 900 1.2rem/1.2 var(--display); color: var(--forest) } .vets small { color: var(--muted); font-size: .95rem }
+
+/* Barra fixa de contato: só no celular e no tablet, no lugar do botão flutuante */
+:root { --barra: 0px } .barra { display: none }
+@media (max-width: 899px) {
+  .sos { display: none }
+  body:has(.barra) { --barra: calc(64px + env(safe-area-inset-bottom)); padding-bottom: var(--barra) }
+  .barra { position: fixed; inset: auto 0 0; z-index: 60; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: var(--barra); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -8px 24px rgb(60 30 10 / .14) }
+  .barra a { display: flex; align-items: center; justify-content: center; gap: .4rem; min-width: 0; border-radius: 16px; background: var(--bg); color: var(--ink); font: 800 .9375rem/1 var(--display) } .barra .icon { width: 19px; height: 19px; flex: none }
+  .barra .barra__l { background: var(--maroon); color: #fff }
+  .digitando .barra, body:has(dialog[open]) .barra { display: none }
+}
+@media (max-width: 359px) { .barra a { gap: .25rem; font-size: .8125rem } .barra .icon { width: 16px } }

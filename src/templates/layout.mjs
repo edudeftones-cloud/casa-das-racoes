@@ -91,6 +91,7 @@ ${header(k, page)}
 <main id="conteudo" tabindex="-1">${body}</main>
 ${foot}
 ${page === 'carrinho' || page === 'emergencia' ? '' : `<a class="sos" href="${root}emergencia/"><span class="sos__dot" aria-hidden="true"></span>${icon('tel')}<span>Emergência <b>24h</b></span></a>`}
+${page === 'carrinho' ? '' : `<nav class="barra" aria-label="Contato rápido">${acao(k, { canal: 'ligar', lugar: 'barra', cls: 'barra__l', dentro: `${icon('tel')}<span>Ligar</span>` })}${acao(k, { texto: SOS, lugar: 'barra', dentro: `${icon('whatsapp')}<span>WhatsApp</span>` })}<a href="${page === 'home' ? '' : root}#agendar">${icon('cal')}<span>Agendar</span></a></nav>`}
 ${dialogs(k)}
 </body></html>`;
 }

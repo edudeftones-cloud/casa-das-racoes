@@ -232,3 +232,8 @@ document.addEventListener('click', e => {
   document.querySelectorAll('.card img').forEach(i => { i.style.viewTransitionName = ''; });
   const i = c.querySelector('img'); if (i) i.style.viewTransitionName = 'product-image';
 });
+
+// Com o teclado aberto, a barra de contato sai da frente do campo.
+const digita = e => e.target.matches?.('input:not([type=radio], [type=checkbox]), textarea, select');
+document.addEventListener('focusin', e => document.body.classList.toggle('digitando', !!digita(e)));
+document.addEventListener('focusout', () => document.body.classList.remove('digitando'));

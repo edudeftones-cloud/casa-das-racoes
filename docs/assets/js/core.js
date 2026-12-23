@@ -1,7 +1,7 @@
 // Núcleo de todas as páginas: carrinho, favoritos, gavetas, busca, cabeçalho e efeitos comuns.
-import { site, products } from './data.js?v=160fe704';
-import { linkContato, contato } from './contato.js?v=160fe704';
-import { money, clampQty, cleanCart, totals, filterProducts, esc } from './logic.js?v=160fe704';
+import { site, products } from './data.js?v=f10f37ed';
+import { linkContato, contato } from './contato.js?v=f10f37ed';
+import { money, clampQty, cleanCart, totals, filterProducts, esc } from './logic.js?v=f10f37ed';
 
 export { site, products };
 export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -232,3 +232,8 @@ document.addEventListener('click', e => {
   document.querySelectorAll('.card img').forEach(i => { i.style.viewTransitionName = ''; });
   const i = c.querySelector('img'); if (i) i.style.viewTransitionName = 'product-image';
 });
+
+// Com o teclado aberto, a barra de contato sai da frente do campo.
+const digita = e => e.target.matches?.('input:not([type=radio], [type=checkbox]), textarea, select');
+document.addEventListener('focusin', e => document.body.classList.toggle('digitando', !!digita(e)));
+document.addEventListener('focusout', () => document.body.classList.remove('digitando'));
