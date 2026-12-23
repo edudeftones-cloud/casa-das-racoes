@@ -1,6 +1,7 @@
 // Núcleo de todas as páginas: carrinho, favoritos, gavetas, busca, cabeçalho e efeitos comuns.
 import { site, products } from './data.js';
 import { linkContato, contato } from './contato.js';
+import { evento, medir } from './medir.js';
 import { money, clampQty, cleanCart, totals, filterProducts, esc } from './logic.js';
 
 export { site, products };
@@ -153,9 +154,12 @@ export function abrirZap(tipo, texto) {
   const l = linkContato(site, tipo, 'whatsapp', texto); if (!l) { aviso('whatsapp', texto); return 'aviso'; }
   window.open(l, '_blank', 'noopener'); return 'aberto';
 }
+export const contar = d => medir(site, { pagina: document.documentElement.dataset.page, ...d });
+document.addEventListener('click', e => { const d = evento(e.target.closest('[data-m]'), document.documentElement.dataset.page); if (d) contar(d); });
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-demo], a[href^="tel:"]'); if (!a) return;
-  if (a.dataset.demo) { e.preventDefault(); return aviso(a.dataset.demo, a.dataset.msg); }
+  // O Safari não foca links no clique: sem isto, o foco se perde ao fechar o aviso.
+  if (a.dataset.demo) { e.preventDefault(); a.focus({ preventScroll: true }); return aviso(a.dataset.demo, a.dataset.msg); }
   // No computador o link de ligação pode não abrir nada: mostra o número também.
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) toast(`Plantão 24h: ${contato(site, 'plantao').exibir}`);
 });
@@ -235,5 +239,10 @@ document.addEventListener('click', e => {
 
 // Com o teclado aberto, a barra de contato sai da frente do campo.
 const digita = e => e.target.matches?.('input:not([type=radio], [type=checkbox]), textarea, select');
-document.addEventListener('focusin', e => document.body.classList.toggle('digitando', !!digita(e)));
-document.addEventListener('focusout', () => document.body.classList.remove('digitando'));
+// Ela só volta depois que o dedo sai da tela: se voltasse no meio do toque, cobriria o botão "enviar".
+let dedo = false, volta;
+const barraVolta = () => { clearTimeout(volta); volta = setTimeout(() => { if (!dedo && !digita({ target: document.activeElement })) document.body.classList.remove('digitando'); }, 400); };
+document.addEventListener('focusin', e => digita(e) ? document.body.classList.add('digitando') : barraVolta());
+document.addEventListener('focusout', barraVolta);
+document.addEventListener('pointerdown', () => { dedo = true; }, true);
+for (const f of ['pointerup', 'pointercancel']) document.addEventListener(f, () => { dedo = false; barraVolta(); }, true);

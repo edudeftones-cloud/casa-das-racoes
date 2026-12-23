@@ -26,6 +26,24 @@ test('emergência: leve, no mapa do site e no menu do celular', () => {
   for (const [f, x] of paginas('docs')) { tem(x.match(/id="menu"[\s\S]*?<\/dialog>/)[0], /emergencia\//, f); tem(x.match(/<footer[\s\S]*?<\/footer>/)[0], /emergencia\//, f); }
 });
 test('como chegar usa o endereço escrito', () => tem(ler('docs/contato/index.html'), /maps\/search\/\?api=1&(amp;)?query=Av\.%20do%20Com%C3%A9rcio%2C%20613/));
+test('como chegar abre a ficha da loja no Google, e o mapa do site aponta o mesmo lugar', () => {
+  const h = ler('docs/contato/index.html'); tem(h, /query_place_id=ChIJw4Z2tlyPY5MRMrrEWjuBOVg/);
+  const { lat, lng } = JSON.parse(ler('src/data/site.json')).endereco; assert.ok(Math.hypot(lat + 16.9485803, lng + 51.8122243) < .0005, 'ponto a mais de 50 m da ficha');
+});
+test('números separados: o cartão de emergência e o QR usam o plantão', async () => {
+  const { home } = await import('../src/templates/home.mjs'), { kit, linkQR } = await import('../src/templates/layout.mjs'), J = f => JSON.parse(ler(`src/data/${f}.json`));
+  const cats = J('categories'), site = { ...J('site'), contato: { plantao: { numero: '5564999990001', confirmado: true }, loja: { numero: '5564999990002', confirmado: true } } };
+  const products = J('products').map(p => { const c = cats.find(c => c.id === p.cat); return { ...p, cor: c.cor, catNome: c.nome }; });
+  const h = home(kit({ site, cats, products, images: J('images'), pendencias: J('pendencias'), qr: '', v: 'x', year: 2026 }, './'));
+  tem(h.match(/<a [^>]*nb__walink[^>]*>/)[0], /5564999990001/); tem(linkQR(site), /5564999990001/);
+});
+test('toda pendência aberta está marcada no site ou é exceção conhecida', () => {
+  const t = fs.readdirSync('src/templates').map(f => ler('src/templates/' + f)).join(''), fora = ['registro', 'fotos-turma']; // sem afirmação no site; as fotos já dizem "fotos de exemplo"
+  assert.deepEqual(JSON.parse(ler('src/data/pendencias.json')).filter(p => !p.resolvido && !fora.includes(p.id) && !t.includes(`marca(k, '${p.id}')`)).map(p => p.id), []);
+  tem(ler('docs/index.html').match(/name="busca"[\s\S]*?<\/label>/)[0], /aconfirmar/, 'busca em casa');
+});
+test('emergência: não provocar vômito', () => tem(visivel(ler('docs/emergencia/index.html')), /Não provoque vômito/));
+test('documentação usa o termo clínica veterinária', () => sem(ler('src/data/pendencias.json') + ler('PRODUCT.md'), /hospital/i));
 const visivel = h => h.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 test('sem afirmação não confirmada', () => { for (const [f, h] of paginas('docs')) sem(visivel(h), /mais vendido|aprovado|restantes|no estoque|30 dias|Escolhido por quem|escolha da equipe|sem fila|veterinário\s+de verdade|hospital/i, f); });
 test('textos aprovados', () => {

@@ -10,8 +10,7 @@ import { about, contact, notFound } from '../src/templates/story.mjs';
 import { kit } from '../src/templates/layout.mjs';
 import { checarLancamento } from '../src/templates/pendencias.mjs';
 import { emergencia } from '../src/templates/emergencia.mjs';
-import { oi } from '../src/templates/layout.mjs';
-import { linkContato } from '../src/js/contato.js';
+import { linkQR } from '../src/templates/layout.mjs';
 
 // TESTE=1 monta em .teste/ com o número ainda sem confirmação. A pasta de saída é apagada: só estas duas valem.
 const TESTE = !!process.env.TESTE, OUT = TESTE ? '.teste' : 'docs', J = f => JSON.parse(fs.readFileSync(`src/data/${f}.json`, 'utf8'));
@@ -51,7 +50,7 @@ const v = h.digest('hex').slice(0, 8);
 // Mesma versão em todos os import entre módulos, para o cache nunca misturar arquivos.
 for (const f of fs.readdirSync(`${OUT}/assets/js`)) { const p = `${OUT}/assets/js/${f}`; fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/from '(\.\/[\w-]+\.js)'/g, `from '$1?v=${v}'`)); }
 
-const zap = linkContato(site, 'loja', 'whatsapp', oi(site));
+const zap = linkQR(site);
 const qr = zap ? (await QR.toString(zap, { type: 'svg', margin: 1, color: { dark: '#2e1c10', light: '#0000' } })).replace('<svg', '<svg data-qr="ok" aria-hidden="true"') : '<p data-qr="aviso">Código disponível quando o número for confirmado.</p>';
 const ctx = { site, cats, products, images, pendencias, qr, v, year: new Date().getFullYear() };
 const R1 = kit(ctx, '../'), R2 = kit(ctx, '../../');

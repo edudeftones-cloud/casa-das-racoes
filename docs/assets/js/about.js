@@ -1,4 +1,4 @@
-import { $, $$, calm } from './core.js?v=1016302b';
+import { $, $$, calm } from './core.js?v=0ca1f1ba';
 $$('.flip').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
 if (!calm) {
   const box = $('.time__box'), line = $('.time__line'), draw = () => { if (!box) return; const r = box.getBoundingClientRect(); line.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height)).toFixed(3)); };

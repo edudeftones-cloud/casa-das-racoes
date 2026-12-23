@@ -22,8 +22,9 @@
     "cidade": "Caiapônia",
     "uf": "GO",
     "cep": "75850-000",
-    "lat": -16.9567,
-    "lng": -51.8103
+    "lat": -16.9485803,
+    "lng": -51.8122243,
+    "googleId": "ChIJw4Z2tlyPY5MRMrrEWjuBOVg"
   },
   "horario": {
     "fuso": "America/Sao_Paulo",
@@ -63,5 +64,6 @@
       "atuacao": ""
     }
   ],
-  "responsavelTecnico": ""
+  "responsavelTecnico": "",
+  "medicao": ""
 }

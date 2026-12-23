@@ -3,6 +3,8 @@ import { marca } from './pendencias.mjs';
 import { contato, linkContato } from '../js/contato.js';
 export const SOS = 'EMERGÊNCIA: preciso de atendimento veterinário agora.';
 export const oi = site => `Oi, ${site.marca}! Tenho uma dúvida sobre o meu pet.`;
+export const linkQR = site => linkContato(site, 'plantao', 'whatsapp', oi(site));
+export const nome = (k, v) => v.nome + marca(k, 'vets-nomes');
 export const vet = (k, v) => `${v.titulo} · ${v.crmv || 'CRMV' + marca(k, 'paula-crmv')}`;
 export const retrato = (k, v) => v.foto ? k.img(v.foto, '', '64px') : paw();
 const quem = k => { const v = k.site.veterinarios[0]; return `${v.nome} · ${v.crmv}`; };
@@ -55,7 +57,7 @@ export function dialogs(k) {
 <div class="toasts" role="status" aria-live="polite"></div>`;
 }
 const soc = s => `<div class="social">${[['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['tiktok', 'TikTok'], ['facebook', 'Facebook']].filter(([i]) => s.redes[i]).map(([i, l]) => `<a href="${s.redes[i]}" aria-label="${l}">${icon(i)}</a>`).join('')}</div>`;
-export const maps = s => `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`${s.endereco.rua}, ${s.endereco.bairro}, ${s.endereco.cidade} - ${s.endereco.uf}, ${s.endereco.cep}`)}`;
+export const maps = s => `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`${s.endereco.rua}, ${s.endereco.bairro}, ${s.endereco.cidade} - ${s.endereco.uf}, ${s.endereco.cep}`)}${s.endereco.googleId ? `&amp;query_place_id=${s.endereco.googleId}` : ''}`;
 
 export function footer(k) {
   const { root, site } = k, col = (t, l) => `<div><h2 class="tag">${t}</h2><ul>${l.map(([h, n]) => `<li><a href="${root}${h || './'}">${n}</a></li>`).join('')}</ul></div>`;
@@ -69,7 +71,7 @@ export function footerHome(k) {
   const { root, site } = k;
   const link = (h, t, ext) => `<a class="bf__link" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ''}><span>${t}</span>${underline}</a>`;
   return `<footer class="bigfoot"><div class="bigfoot__in"><div class="bigfoot__cols">
-<div><p class="bf__tag">plantão 24h</p><h2 data-wiggle="1">bicho passou mal?</h2>${acao(k, { canal: 'ligar', lugar: 'rodape', cls: 'bf__link', dentro: `<span>ligar para o plantão</span>${underline}` })}<br>${link(root + 'emergencia/', 'quando correr para cá')}</div>
+<div><p class="bf__tag">plantão 24h</p><h2 data-wiggle="1">bicho passou mal?</h2>${acao(k, { canal: 'ligar', lugar: 'rodape', cls: 'bf__link', dentro: `<span>ligar para o plantão</span>${underline}` })}${link(root + 'emergencia/', 'quando correr para cá')}</div>
 <div><p class="bf__tag">a loja</p><h2 class="bf__ad">${site.endereco.rua}<br>${site.endereco.bairro}, ${site.endereco.cidade}</h2>${link(maps(site), 'Google Maps', 1)}</div>
 <div><p class="bf__tag">contato</p><h2>${acao(k, { tipo: 'loja', texto: oi(site), lugar: 'rodape', cls: 'bf__mail', dentro: contato(site, 'loja').exibir }).replace('<a', '<a data-wiggle="1"')}<a data-wiggle="1" href="${site.redes.instagram}" target="_blank" rel="noopener">@casadasracoescpa</a></h2><p class="bigfoot__note">Loja e banho de segunda a sábado, das 8h às 18h. Plantão veterinário todos os dias, 24 horas.${marca(k, 'horarios')}</p><p class="bigfoot__note">${quem(k)}<br>${rt(k)}</p>${soc(site)}</div></div>
 <div class="bigfoot__logo"><p aria-hidden="true">${paw()}<span>${site.marca}</span></p>${['boom', 'smiley', 'heartc', 'cem', 'hands', 'camera'].map((s, i) => `<span class="fs fs--${i}">${sticker(s)}</span>`).join('')}</div></div></footer>`;
