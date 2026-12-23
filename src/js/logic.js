@@ -78,3 +78,10 @@ export function agendaText(a, marca) {
     ...(a.busca ? ['Quero que busquem em casa'] : []), `Meu nome: ${a.tutor}`, '', 'Pode confirmar o horário?'].join('\n');
 }
 export const isoDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+/** Banho só em dia de loja aberta. `dia` em aaaa-mm-dd; devolve o aviso ou ''. */
+export function avisoDia(servico, dia, h) {
+  if (!dia || !/^banho/i.test(servico)) return '';
+  const [y, m, d] = dia.split('-').map(Number), n = new Date(y, m - 1, d).getDay();
+  return h.dias.includes(n) ? '' : `${['Aos domingos', 'Às segundas', 'Às terças', 'Às quartas', 'Às quintas', 'Às sextas', 'Aos sábados'][n]} a loja fecha. Escolha outro dia para o banho.`;
+}

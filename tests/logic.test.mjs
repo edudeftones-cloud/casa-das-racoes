@@ -52,3 +52,8 @@ test('agendaText monta a mensagem do agendamento', async () => {
   assert.match(t, /Quero que busquem em casa/);
   assert.doesNotMatch(agendaText({ servico: 'Consulta', pet: 'Mia', especie: 'Gato', porte: 'Pequeno', dia: '2026-12-28', periodo: 'tarde', busca: false, tutor: 'Ana' }, 'X'), /busquem/);
 });
+test('banho não é pedido no dia em que a loja fecha', () => {
+  const h = { dias: [1, 2, 3, 4, 5, 6] };
+  assert.equal(L.avisoDia('Banho e tosa', '2026-12-27', h), 'Aos domingos a loja fecha. Escolha outro dia para o banho.');
+  assert.equal(L.avisoDia('Banho e tosa', '2026-12-28', h), ''); assert.equal(L.avisoDia('Consulta', '2026-12-27', h), ''); assert.equal(L.avisoDia('Banho e tosa', '', h), '');
+});

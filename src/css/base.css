@@ -293,3 +293,5 @@ dialog::backdrop { background: rgb(17 24 39 / .4); animation: fade .3s }
   .digitando .barra, body:has(dialog[open]) .barra { display: none }
 }
 @media (max-width: 359px) { .barra a { gap: .25rem; font-size: .8125rem } .barra .icon { width: 16px } }
+.aconfirmar { display: inline-block; padding: .2em .6em; border: 1px dashed var(--royal); border-radius: 99px; background: var(--lime); color: #4a2a12; font: 700 .6875rem/1.2 var(--body); letter-spacing: 0; text-transform: none; vertical-align: middle; white-space: nowrap }
+.vets__av img, .vteam__av img { width: 100%; height: 100%; object-fit: cover; border-radius: 50% }

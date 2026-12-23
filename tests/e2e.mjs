@@ -126,6 +126,14 @@ t('barra some ao digitar e sobe a barra de compra', async p => {
   await p.goto(B + 'loja/cama-nuvem/'); await p.evaluate(() => scrollTo({ top: document.querySelector('.rel').offsetTop, behavior: 'instant' })); await p.waitForSelector('.buybar.on'); await p.waitForTimeout(600);
   const y = await p.evaluate(() => [document.querySelector('.buybar').getBoundingClientRect().bottom, document.querySelector('.barra').getBoundingClientRect().top]); assert.ok(y[0] <= y[1], String(y));
 }, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+t('agendamento: banho no domingo avisa e não envia', async p => {
+  await p.goto(D + '#agendar'); await fill(p, { pet: 'Thor', tutor: 'Ana', dia: '2027-01-10' }); await p.locator('#dia').dispatchEvent('change'); assert.match(await p.innerText('#dia-e'), /domingos/);
+  await p.click('[data-form=agenda] [type=submit]'); await p.waitForTimeout(300); assert.equal(await p.locator('#demo[open]').count(), 0);
+  await p.click('.agenda__form .chips label:nth-of-type(2)'); assert.equal(await p.textContent('#dia-e'), ''); await p.click('[data-form=agenda] [type=submit]'); await p.waitForSelector('#demo[open]');
+});
+t('agendamento: o dia sugerido nunca é de loja fechada', async p => {
+  await p.clock.setFixedTime(new Date('2026-12-26T12:00:00')); await p.goto(B); assert.equal(await p.inputValue('#dia'), '2026-12-28');
+});
 t('computador: botão flutuante leva à emergência', async p => {
   await p.goto(B); assert.ok(await p.locator('.barra').isHidden()); await p.click('.sos'); await p.waitForURL('**/emergencia/'); assert.equal(await p.locator('.sos').count(), 0);
   await p.evaluate(() => document.querySelector('main a[href^="tel:"]').addEventListener('click', e => e.preventDefault())); await p.click('main a[href^="tel:"]'); assert.match(await p.innerText('.toast'), /99324-8797/);

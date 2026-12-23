@@ -1,6 +1,6 @@
-import { $, site, root, db, product, photo, ICON } from './core.js?v=f10f37ed';
-import { money, orderText, esc } from './logic.js?v=f10f37ed';
-import { linkContato } from './contato.js?v=f10f37ed';
+import { $, site, root, db, product, photo, ICON } from './core.js?v=1016302b';
+import { money, orderText, esc } from './logic.js?v=1016302b';
+import { linkContato } from './contato.js?v=1016302b';
 const o = db.get('last', null), box = $('[data-order]');
 if (o && Array.isArray(o.itens)) {
   const who = esc(String(o.nome).trim().split(/\s+/)[0]), texto = orderText(o, site.marca), l = linkContato(site, 'pedido', 'whatsapp', texto), zap = l ? `target="_blank" rel="noopener" href="${esc(l)}"` : `href="${root}emergencia/" data-demo="whatsapp" data-msg="${esc(texto)}"`;

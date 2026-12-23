@@ -1,8 +1,12 @@
 import { icon, paw, sticker, underline } from './art.mjs';
+import { marca } from './pendencias.mjs';
 import { contato, linkContato } from '../js/contato.js';
 export const SOS = 'EMERGÊNCIA: preciso de atendimento veterinário agora.';
 export const oi = site => `Oi, ${site.marca}! Tenho uma dúvida sobre o meu pet.`;
-export const vet = v => v.crmv ? 'Médico veterinário · ' + v.crmv : 'Médica veterinária';
+export const vet = (k, v) => `${v.titulo} · ${v.crmv || 'CRMV' + marca(k, 'paula-crmv')}`;
+export const retrato = (k, v) => v.foto ? k.img(v.foto, '', '64px') : paw();
+const quem = k => { const v = k.site.veterinarios[0]; return `${v.nome} · ${v.crmv}`; };
+const rt = k => `Responsável técnico: ${k.site.responsavelTecnico ? esc(k.site.responsavelTecnico) : marca(k, 'responsavel-tecnico')}`;
 export const cap = s => s[0].toUpperCase() + s.slice(1);
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -59,7 +63,7 @@ export function footer(k) {
 ${col('loja', [['loja/', 'Todos os produtos'], ['loja/?categoria=petiscos', 'Ração e petiscos'], ['loja/?categoria=brinquedos', 'Brinquedos'], ['loja/?categoria=camas', 'Caminhas']])}
 ${col('a casa', [['emergencia/', 'Emergência'], ['sobre/', 'A clínica'], ['#agendar', 'Agendar'], ['contato/', 'Contato'], ['carrinho/', 'Seu carrinho'], ['', 'Página inicial']])}
 <div><h2 class="tag">fale com a gente</h2><p>${acao(k, { tipo: 'loja', texto: oi(site), lugar: 'rodape', dentro: `WhatsApp ${contato(site, 'loja').exibir}` })}<br><b>Plantão 24h todos os dias</b></p><p>${site.endereco.rua}<br>${site.endereco.bairro}</p>${soc(site)}</div></div>
-<div class="foot__end"><span>© ${k.year} ${site.marca}.${site.demo ? ' Loja de demonstração.' : ''}</span><span>Caiapônia-GO · CRMV-GO 08270</span></div></footer>`;
+<div class="foot__end"><span>© ${k.year} ${site.marca}.${site.demo ? ' Loja de demonstração.' : ''}</span><span>${quem(k)}<br>${rt(k)}</span></div></footer>`;
 }
 export function footerHome(k) {
   const { root, site } = k;
@@ -67,7 +71,7 @@ export function footerHome(k) {
   return `<footer class="bigfoot"><div class="bigfoot__in"><div class="bigfoot__cols">
 <div><p class="bf__tag">plantão 24h</p><h2 data-wiggle="1">bicho passou mal?</h2>${acao(k, { canal: 'ligar', lugar: 'rodape', cls: 'bf__link', dentro: `<span>ligar para o plantão</span>${underline}` })}<br>${link(root + 'emergencia/', 'quando correr para cá')}</div>
 <div><p class="bf__tag">a loja</p><h2 class="bf__ad">${site.endereco.rua}<br>${site.endereco.bairro}, ${site.endereco.cidade}</h2>${link(maps(site), 'Google Maps', 1)}</div>
-<div><p class="bf__tag">contato</p><h2>${acao(k, { tipo: 'loja', texto: oi(site), lugar: 'rodape', cls: 'bf__mail', dentro: contato(site, 'loja').exibir }).replace('<a', '<a data-wiggle="1"')}<a data-wiggle="1" href="${site.redes.instagram}" target="_blank" rel="noopener">@casadasracoescpa</a></h2><p class="bigfoot__note">Loja e banho de segunda a sábado, das 8h às 18h. Plantão veterinário todos os dias, 24 horas.</p>${soc(site)}</div></div>
+<div><p class="bf__tag">contato</p><h2>${acao(k, { tipo: 'loja', texto: oi(site), lugar: 'rodape', cls: 'bf__mail', dentro: contato(site, 'loja').exibir }).replace('<a', '<a data-wiggle="1"')}<a data-wiggle="1" href="${site.redes.instagram}" target="_blank" rel="noopener">@casadasracoescpa</a></h2><p class="bigfoot__note">Loja e banho de segunda a sábado, das 8h às 18h. Plantão veterinário todos os dias, 24 horas.${marca(k, 'horarios')}</p><p class="bigfoot__note">${quem(k)}<br>${rt(k)}</p>${soc(site)}</div></div>
 <div class="bigfoot__logo"><p aria-hidden="true">${paw()}<span>${site.marca}</span></p>${['boom', 'smiley', 'heartc', 'cem', 'hands', 'camera'].map((s, i) => `<span class="fs fs--${i}">${sticker(s)}</span>`).join('')}</div></div></footer>`;
 }
 

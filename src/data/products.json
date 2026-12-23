@@ -9,8 +9,6 @@
    "products_peanut-butter-bites-2"
   ],
   "estoque": 20,
-  "selo": "mais vendido",
-  "aprovado": true,
   "frase": "rabo em modo helicóptero, toda vez",
   "desc": "Biscoitinhos macios de pasta de amendoim, no tamanho certo para treino, passeio ou só porque ele fez aquela cara.",
   "itens": [
@@ -29,7 +27,6 @@
    "products_superfood-kibble-2"
   ],
   "estoque": 20,
-  "aprovado": true,
   "frase": "a tigela voltou brilhando",
   "desc": "Ração seca para cães adultos, com grãos crocantes e receita simples de ler. Para o jantar que faz ele chegar antes de você chamar.",
   "itens": [
@@ -82,8 +79,6 @@
    "products_rope-tug-bundle-2"
   ],
   "estoque": 20,
-  "selo": "mais vendido",
-  "aprovado": true,
   "frase": "3 semanas de puxão e segue inteira",
   "desc": "Corda trançada para puxar, morder e carregar pela casa como um troféu.",
   "itens": [
@@ -120,7 +115,6 @@
    "products_puzzle-feeder-pro-2"
   ],
   "estoque": 3,
-  "aprovado": true,
   "frase": "finalmente, um jantar que reage",
   "desc": "Esconda os petiscos, embaralhe as peças e veja a cabecinha trabalhar. Cansa mais que uma volta no quarteirão.",
   "itens": [
@@ -139,7 +133,6 @@
    "home_play"
   ],
   "estoque": 20,
-  "aprovado": true,
   "frase": "uma para o parque, duas para o sofá",
   "desc": "Três bolinhas que quicam bem e aparecem até na grama alta. Uma delas vai sumir. É a regra.",
   "itens": [
@@ -157,7 +150,6 @@
    "products_cozy-dog-house"
   ],
   "estoque": 20,
-  "selo": "mais vendido",
   "frase": "entrou e não saiu mais",
   "desc": "Uma casinha de madeira com entrada larga e teto que protege do vento. O endereço oficial de quem manda na casa.",
   "itens": [
@@ -175,7 +167,6 @@
    "products_cloud-nine-bed"
   ],
   "estoque": 20,
-  "aprovado": true,
   "frase": "ele não sai de dentro",
   "desc": "O canto mais aconchegante da casa. Bordas altas para apoiar a cabeça e enchimento que abraça de volta.",
   "itens": [
@@ -193,7 +184,6 @@
    "products_woven-basket-bed"
   ],
   "estoque": 20,
-  "selo": "novo",
   "frase": "combina com a sala e com o cachorro",
   "desc": "Cesto trançado à mão com almofada alta. Parece decoração até alguém deitar em cima.",
   "itens": [
@@ -211,7 +201,6 @@
    "products_adventure-harness"
   ],
   "estoque": 20,
-  "aprovado": true,
   "frase": "chega de puxão (quase sempre)",
   "desc": "Peitoral ajustável que distribui a força pelo peito, não pelo pescoço. Veste em dez segundos.",
   "itens": [
@@ -246,7 +235,6 @@
    "products_puddle-proof-raincoat"
   ],
   "estoque": 20,
-  "selo": "novo",
   "frase": "poça? que poça?",
   "desc": "Capuz, barriga coberta e muito estilo. O passeio acontece mesmo quando o céu discorda.",
   "itens": [
@@ -298,7 +286,6 @@
    "products_paw-balm-duo"
   ],
   "estoque": 20,
-  "aprovado": true,
   "frase": "patinhas de spa",
   "desc": "Bálsamo para as almofadinhas depois do asfalto quente, da areia e das aventuras.",
   "itens": [

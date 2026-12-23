@@ -1,0 +1,92 @@
+[
+ {
+  "id": "plantao-numero",
+  "pergunta": "Qual é o número do plantão e da loja?",
+  "resolvido": true
+ },
+ {
+  "id": "plantao-ligacao",
+  "pergunta": "O número do plantão atende ligação de madrugada, ou só WhatsApp?",
+  "resolvido": false
+ },
+ {
+  "id": "vets-nomes",
+  "pergunta": "Qual é o nome completo de cada veterinário?",
+  "resolvido": false
+ },
+ {
+  "id": "paula-crmv",
+  "pergunta": "Qual é o número do CRMV da Dra. Paula?",
+  "resolvido": false
+ },
+ {
+  "id": "responsavel-tecnico",
+  "pergunta": "Quem é o responsável técnico e qual o CRMV?",
+  "resolvido": false
+ },
+ {
+  "id": "registro",
+  "pergunta": "O registro no CRMV é de clínica, consultório ou outro tipo?",
+  "resolvido": false
+ },
+ {
+  "id": "horarios",
+  "pergunta": "Quais são os horários da loja, do banho e das consultas?",
+  "resolvido": false
+ },
+ {
+  "id": "busca",
+  "pergunta": "Vocês buscam e entregam o bicho em casa? Tem custo?",
+  "resolvido": false
+ },
+ {
+  "id": "entrega",
+  "pergunta": "Vocês entregam produtos? Qual a área, a taxa e o valor para entrega grátis? Quais formas de pagamento?",
+  "resolvido": false
+ },
+ {
+  "id": "ano",
+  "pergunta": "Em que ano a casa abriu?",
+  "resolvido": false
+ },
+ {
+  "id": "servicos",
+  "pergunta": "Quais serviços a clínica faz? Inclui cirurgia, exames e internação?",
+  "resolvido": false
+ },
+ {
+  "id": "precos",
+  "pergunta": "O preço é explicado antes do atendimento? Quer mostrar o valor da consulta e das vacinas?",
+  "resolvido": false
+ },
+ {
+  "id": "atendimento",
+  "pergunta": "O que acontece quando um bicho chega em emergência, passo a passo?",
+  "resolvido": false
+ },
+ {
+  "id": "fotos-equipe",
+  "pergunta": "Pode enviar fotos de cada veterinário e da equipe?",
+  "resolvido": false
+ },
+ {
+  "id": "fotos-turma",
+  "pergunta": "Pode enviar fotos de bichos atendidos, com autorização por escrito dos tutores?",
+  "resolvido": false
+ },
+ {
+  "id": "textos-emergencia",
+  "pergunta": "Um veterinário da casa pode ler e aprovar a página de emergência?",
+  "resolvido": false
+ },
+ {
+  "id": "mapa",
+  "pergunta": "O endereço está certo no Google Maps?",
+  "resolvido": false
+ },
+ {
+  "id": "produtos",
+  "pergunta": "Quais são os 30 produtos mais vendidos, com marca, peso e preço?",
+  "resolvido": false
+ }
+]

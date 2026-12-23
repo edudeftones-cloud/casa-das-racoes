@@ -8,13 +8,16 @@ import { home } from '../src/templates/home.mjs';
 import { shop, product, cart, order, account } from '../src/templates/store.mjs';
 import { about, contact, notFound } from '../src/templates/story.mjs';
 import { kit } from '../src/templates/layout.mjs';
+import { checarLancamento } from '../src/templates/pendencias.mjs';
 import { emergencia } from '../src/templates/emergencia.mjs';
 import { oi } from '../src/templates/layout.mjs';
 import { linkContato } from '../src/js/contato.js';
 
 // TESTE=1 monta em .teste/ com o número ainda sem confirmação. A pasta de saída é apagada: só estas duas valem.
 const TESTE = !!process.env.TESTE, OUT = TESTE ? '.teste' : 'docs', J = f => JSON.parse(fs.readFileSync(`src/data/${f}.json`, 'utf8'));
-const site = { ...J('site'), ...(TESTE ? JSON.parse(fs.readFileSync('tests/site-nao-confirmado.json', 'utf8')) : {}) }, cats = J('categories'), images = J('images');
+const site = { ...J('site'), ...(TESTE ? JSON.parse(fs.readFileSync('tests/site-nao-confirmado.json', 'utf8')) : {}) }, cats = J('categories'), images = J('images'), pendencias = J('pendencias');
+const falta = checarLancamento(site, pendencias);
+if (falta.length) { console.error(`O site não pode sair da demonstração. Falta:\n- ${falta.join('\n- ')}`); process.exit(1); }
 const products = J('products').map(p => { const c = cats.find(c => c.id === p.cat); return { ...p, cor: c.cor, catNome: c.nome }; });
 const put = (f, d) => { fs.mkdirSync(path.dirname(`${OUT}/${f}`), { recursive: true }); fs.writeFileSync(`${OUT}/${f}`, d); };
 const cp = (a, b) => fs.cpSync(a, `${OUT}/${b}`, { recursive: true });
@@ -50,7 +53,7 @@ for (const f of fs.readdirSync(`${OUT}/assets/js`)) { const p = `${OUT}/assets/j
 
 const zap = linkContato(site, 'loja', 'whatsapp', oi(site));
 const qr = zap ? (await QR.toString(zap, { type: 'svg', margin: 1, color: { dark: '#2e1c10', light: '#0000' } })).replace('<svg', '<svg data-qr="ok" aria-hidden="true"') : '<p data-qr="aviso">Código disponível quando o número for confirmado.</p>';
-const ctx = { site, cats, products, images, qr, v, year: new Date().getFullYear() };
+const ctx = { site, cats, products, images, pendencias, qr, v, year: new Date().getFullYear() };
 const R1 = kit(ctx, '../'), R2 = kit(ctx, '../../');
 put('index.html', home(kit(ctx, './')));
 for (const [f, t] of [['loja', shop], ['sobre', about], ['contato', contact], ['emergencia', emergencia], ['carrinho', cart], ['pedido', order], ['conta', account]]) put(`${f}/index.html`, t(R1));

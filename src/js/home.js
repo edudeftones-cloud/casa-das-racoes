@@ -1,6 +1,6 @@
 // Efeitos da home. Tudo é opcional: sem GSAP ou com movimento reduzido, a página segue completa.
 import { $, $$, calm, lenis, site, abrirZap } from './core.js';
-import { agendaText, isoDay } from './logic.js';
+import { agendaText, isoDay, avisoDia } from './logic.js';
 const { gsap, ScrollTrigger, Draggable, InertiaPlugin } = window, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const motion = !calm && gsap && ScrollTrigger, play = motion && fine;
 if (motion) gsap.registerPlugin(ScrollTrigger, Draggable, InertiaPlugin);
@@ -180,13 +180,16 @@ $('[data-lanes]').addEventListener('click', e => { const b = e.currentTarget, of
 
 // Agendamento: confere os campos e abre o WhatsApp com a mensagem pronta.
 const ag = $('[data-form=agenda]'), agErr = $('[data-agenda-err]');
-ag.dia.min = isoDay(); ag.dia.value = isoDay(new Date(Date.now() + 864e5));
+ag.dia.min = isoDay(); const servico = () => $('[name=servico]:checked', ag).value, fechado = () => avisoDia(servico(), ag.dia.value, site.horario);
+for (let i = 1; i < 8; i++) { ag.dia.value = isoDay(new Date(Date.now() + i * 864e5)); if (!fechado()) break; }
+ag.addEventListener('change', e => { if (!['dia', 'servico'].includes(e.target.name)) return; const m = fechado(); $('#dia-e').textContent = m; ag.dia.setAttribute('aria-invalid', !!m); });
 const need = { pet: 'Qual é o nome do bicho?', dia: 'Escolha um dia, de hoje em diante.', tutor: 'Conta pra gente o seu nome.' };
 ag.addEventListener('submit', e => {
   e.preventDefault(); let first = null;
   for (const [k, msg] of Object.entries(need)) { const i = ag[k], bad = !i.value.trim() || (k === 'dia' && i.value < isoDay()); i.setAttribute('aria-invalid', bad); $('#' + k + '-e').textContent = bad ? msg : ''; if (bad && !first) first = i; }
+  const m = fechado(); if (m) { ag.dia.setAttribute('aria-invalid', true); $('#dia-e').textContent = m; first ??= ag.dia; }
   if (first) { agErr.textContent = 'Falta pouco: confira os campos marcados.'; return first.focus(); }
   agErr.textContent = ''; const v = k => ag[k].value.trim();
-  const text = agendaText({ servico: $('[name=servico]:checked', ag).value, pet: v('pet'), especie: v('especie'), porte: v('porte'), dia: v('dia'), periodo: $('[name=periodo]:checked', ag).value, busca: ag.busca.checked, tutor: v('tutor') }, site.marca);
+  const text = agendaText({ servico: servico(), pet: v('pet'), especie: v('especie'), porte: v('porte'), dia: v('dia'), periodo: $('[name=periodo]:checked', ag).value, busca: ag.busca.checked, tutor: v('tutor') }, site.marca);
   abrirZap('loja', text);
 });

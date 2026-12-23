@@ -1,5 +1,6 @@
-import { shell, acao, maps, SOS, vet } from './layout.mjs';
-import { icon, paw } from './art.mjs';
+import { shell, acao, maps, SOS, vet, retrato } from './layout.mjs';
+import { icon } from './art.mjs';
+import { marca } from './pendencias.mjs';
 import { contato } from '../js/contato.js';
 
 export function emergencia(k) {
@@ -10,9 +11,9 @@ export function emergencia(k) {
 <p class="emer__a">${acao(k, { canal: 'ligar', lugar: 'emergencia', cls: 'btn btn--sos', dentro: `<span>Ligar agora</span>${icon('tel')}` })}${acao(k, { texto: SOS, lugar: 'emergencia', cls: 'btn btn--zap', dentro: `<span>WhatsApp</span>${icon('whatsapp')}` })}</p>
 ${c.ativo ? `<p class="emer__n">${c.exibir}</p>` : '<p class="emer__demo" id="demonstracao" tabindex="-1">Esta é uma demonstração. O número do plantão ainda será confirmado.</p>'}
 <p class="emer__end">${e.rua}, ${e.bairro}, ${e.cidade} <a class="ulink" data-m="rota" data-lugar="emergencia" href="${maps(site)}" target="_blank" rel="noopener">como chegar</a></p></section>
-<div class="emer__g wrap"><section class="panel"><h2>quando correr para cá</h2><ul class="emer__s">${sinais.map(s => `<li>${s}</li>`).join('')}</ul><p><b>Na dúvida, ligue.</b></p></section>
-<section class="panel"><h2>antes de sair</h2><ol class="emer__o">${antes.map(s => `<li>${s}</li>`).join('')}</ol></section>
-<section class="panel"><h2>o que acontece quando você chega</h2><p>A equipe vai descrever aqui a chegada, a avaliação e o atendimento.</p></section>
-<section class="panel"><h2>quem atende</h2><ul class="vets">${site.veterinarios.map(v => `<li><span class="vets__av" aria-hidden="true">${paw()}</span><span><b>${v.nome}</b><small>${vet(v)}</small></span></li>`).join('')}</ul></section></div>`;
+<div class="emer__g wrap"><section class="panel"><h2>quando correr para cá${marca(k, 'textos-emergencia')}</h2><ul class="emer__s">${sinais.map(s => `<li>${s}</li>`).join('')}</ul><p><b>Na dúvida, ligue.</b></p></section>
+<section class="panel"><h2>antes de sair${marca(k, 'textos-emergencia')}</h2><ol class="emer__o">${antes.map(s => `<li>${s}</li>`).join('')}</ol></section>
+<section class="panel"><h2>o que acontece quando você chega${marca(k, 'atendimento')}</h2><p>A equipe vai descrever aqui a chegada, a avaliação e o atendimento.</p></section>
+<section class="panel"><h2>quem atende</h2><ul class="vets">${site.veterinarios.map(v => `<li><span class="vets__av" aria-hidden="true">${retrato(k, v)}</span><span><b>${v.nome}</b><small>${vet(k, v)}</small></span></li>`).join('')}</ul></section></div>`;
   return shell(k, { page: 'emergencia', path: 'emergencia/', title: `Emergência veterinária 24h em Caiapônia | ${site.marca}`, desc: `Bicho passou mal? Fale com o plantão veterinário 24 horas da ${site.marca}, em Caiapônia-GO, e veja o que fazer antes de sair de casa.`, body, css: ['pages'] });
 }

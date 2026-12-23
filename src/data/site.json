@@ -50,11 +50,18 @@
   "veterinarios": [
     {
       "nome": "Dr. João Vicente",
-      "crmv": "CRMV-GO 08270"
+      "titulo": "Médico veterinário",
+      "crmv": "CRMV-GO 08270",
+      "foto": "",
+      "atuacao": ""
     },
     {
       "nome": "Dra. Paula",
-      "crmv": ""
+      "titulo": "Médica veterinária",
+      "crmv": "",
+      "foto": "",
+      "atuacao": ""
     }
-  ]
+  ],
+  "responsavelTecnico": ""
 }
