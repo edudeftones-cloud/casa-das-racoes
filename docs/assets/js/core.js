@@ -1,8 +1,8 @@
 // Núcleo de todas as páginas: carrinho, favoritos, gavetas, busca, cabeçalho e efeitos comuns.
-import { site, products } from './data.js?v=abdd6778';
-import { linkContato, contato } from './contato.js?v=abdd6778';
-import { evento, medir } from './medir.js?v=abdd6778';
-import { money, clampQty, cleanCart, totals, filterProducts, esc } from './logic.js?v=abdd6778';
+import { site, products } from './data.js?v=e2bafdf8';
+import { linkContato, contato } from './contato.js?v=e2bafdf8';
+import { evento, medir } from './medir.js?v=e2bafdf8';
+import { money, clampQty, cleanCart, totals, filterProducts, esc } from './logic.js?v=e2bafdf8';
 
 export { site, products };
 export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];

@@ -52,6 +52,11 @@ t('fidelidade: tamanhos e efeitos do mouse na home', async p => {
   await p.evaluate(() => { const s = document.querySelector('.fs--2'), r = s.getBoundingClientRect(), v = () => { const n = s.getBoundingClientRect(); window.maxFuga = Math.max(window.maxFuga || 0, Math.hypot(n.x - r.x, n.y - r.y)); requestAnimationFrame(v); }; v(); });
   await p.mouse.move(f.x - 60, f.y + 50); await p.mouse.move(f.x + 40, f.y + 50, { steps: 3 }); await p.waitForTimeout(600); assert.ok(await p.evaluate(() => window.maxFuga) > 8, 'adesivo não fugiu do cursor');
 });
+for (const [width, height] of [[1024, 768], [1366, 768], [1440, 900], [1920, 900], [1920, 1080]]) t(`hero: texto entre as patas e rosto livre em ${width}x${height}`, async p => {
+    await p.goto(B); await p.waitForTimeout(2600);
+    const m = await p.evaluate(() => { const c = document.querySelector('.pet--c .pet__in').getBoundingClientRect(), k = document.querySelector('.hero__ctas').getBoundingClientRect(), h = document.querySelector('.hero__over h2'), r = document.createRange(); r.selectNodeContents(h); const t = r.getBoundingClientRect(), f = document.querySelector('.pet--c .pet__led').getBoundingClientRect(); return { e: (t.left - c.left) / c.width, d: (t.right - c.left) / c.width, folga: t.top - f.top, rosto: c.top + c.height * .15 - k.bottom, fundo: getComputedStyle(document.querySelector('.hero__ctas .btn--line')).backgroundColor }; });
+    assert.ok(m.e > .24 && m.d < .745, `${width}: texto sobre as patas (${m.e.toFixed(2)} a ${m.d.toFixed(2)})`); assert.ok(m.folga >= 4, `${width}: texto sobe para o peito (${m.folga.toFixed(0)}px)`); assert.match(m.fundo, /^rgb\(/, 'botão transparente sobre a foto'); assert.ok(m.rosto >= 0, `botões cobrem o rosto do golden (${m.rosto.toFixed(0)}px)`);
+}, { viewport: { width, height } });
 t('kit, favoritos e busca do topo', async p => {
   await p.goto(B + 'loja/'); await p.click('[data-kit]'); await p.waitForSelector('#cart[open]'); assert.equal(await p.textContent('[data-cart-count]'), '3'); await p.click('#cart [data-close]'); await p.waitForSelector('#cart', { state: 'hidden' });
   await p.locator('.card .wishbtn').first().click(); await p.click('.header [data-act=wish]'); assert.equal(await p.locator('#wish .line').count(), 1); await p.click('#wish [data-close]'); await p.waitForSelector('#wish', { state: 'hidden' });
