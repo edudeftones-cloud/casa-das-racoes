@@ -1,6 +1,6 @@
-import { $, root, site, getCart, cartTotals, clearCart, syncLines, ICON, bindForm, product, getUser, db, send, abrirZap } from './core.js?v=e2bafdf8';
-import { money, validators as V, maskCep, maskPhone, orderText } from './logic.js?v=e2bafdf8';
-import { contato } from './contato.js?v=e2bafdf8';
+import { $, root, site, getCart, cartTotals, clearCart, syncLines, ICON, bindForm, product, getUser, db, send, abrirZap } from './core.js?v=4ccb6198';
+import { money, validators as V, maskCep, maskPhone, orderText } from './logic.js?v=4ccb6198';
+import { contato } from './contato.js?v=4ccb6198';
 const form = $('[data-co-form]'), place = $('[data-place]'), err = $('[data-co-err]'); let sending = false; const bar = $('[data-cobar]');
 const pickup = () => form.modo.value === 'retirada';
 function draw() {

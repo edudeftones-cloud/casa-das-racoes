@@ -117,7 +117,7 @@ if (motion) {
   mm.add('(min-width: 1025px)', () => {
     const hw = $('.hw'), rel = $('.hw__rel'), track = $('.hw__track'), line = $('.hw__bar'), copy = $('.hw__copy');
     const from = () => innerWidth * .08 - track.offsetLeft, to = () => innerWidth * .8 - track.offsetLeft - track.offsetWidth, dist = () => Math.max(from() - to(), innerHeight * .9);
-    const reveal = gsap.fromTo(copy, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, ease: 'power2.out', paused: true });
+    const reveal = gsap.fromTo(copy, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, ease: 'power2.out', paused: true });
     const move = gsap.fromTo(rel, { x: from }, { x: to, ease: 'none', scrollTrigger: { trigger: hw, start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: s => { reveal.progress(gsap.utils.clamp(0, 1, (s.progress - .6) / .3)); line.style.setProperty('--p', s.progress); } } });
     gsap.fromTo(hw, { backgroundColor: '#f8f2e2', color: '#2e1c10' }, { backgroundColor: '#5c0f0f', color: '#f2dc90', ease: 'none', scrollTrigger: { trigger: hw, start: 'top 70%', end: 'top 10%', scrub: true } });
     $$('.hw__l').forEach((l, i) => gsap.from(l, { yPercent: 110 * Math.sin(.55 * i), rotation: 14 * Math.sin(.9 * i + 1), ease: 'back.out(1.6)', scrollTrigger: { trigger: l, containerAnimation: move, start: 'left 100%', end: 'left 60%', scrub: .5 } }));

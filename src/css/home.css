@@ -171,15 +171,18 @@ em.word { letter-spacing: -.03em }
 .hw__copy { max-width: 40em; margin: 3.4rem auto 0; font-size: clamp(.95rem, .8rem + .55vw, 1.5rem); line-height: 1.5; text-align: center } .hw__copy .btn { margin-top: 20px }
 .hw__bar { display: none }
 @media (min-width: 1025px) {
-  .motion .hw { height: 100svh; margin-top: 12px; padding: 0 }
-  .motion .hw__rel { position: absolute; top: 50%; left: 0; padding: 0 25vw; translate: 0 -71%; will-change: transform }
-  .motion .hw__p { display: flex; gap: .24em; font-size: 12vw; line-height: 1; white-space: nowrap }
-  .motion .hw__loop { display: block; position: absolute; left: 20.5%; bottom: calc(100% + 3.4vw); width: 36.8vw; max-width: none } .motion .hw__loop--2 { left: calc(100% + 6vw); top: 55%; bottom: auto; width: 13vw; rotate: 60deg }
-  .motion .hw__s { display: block; rotate: none; translate: -50% 0; bottom: auto; right: auto } .motion .hw__s--1 { left: 17.5%; top: -10.55vw; width: 9.3vw } .motion .hw__s--2 { left: 50%; top: 92%; width: 11.62vw } .motion .hw__s--3 { left: 79%; top: -12.75vw; width: 12.4vw }
-  .motion .hw__copy { position: absolute; left: 8vw; top: calc(50% + 16vw); margin: 0; max-width: 30.5em; line-height: 1.4; text-align: left }
-  .motion .hw__bar { display: block; position: absolute; inset: auto 8vw 24px; height: 2px; border-radius: 2px; background: rgb(242 220 144 / .2) } .hw__bar i { position: absolute; inset: 0; background: currentColor; transform: scaleX(var(--p, 0)); transform-origin: 0 0 } .hw__bar .paw { position: absolute; left: calc(var(--p, 0) * 100%); top: -10px; width: 22px; margin-left: -11px; rotate: calc(var(--p, 0) * 360deg) }
+  /* --u acompanha a largura e encolhe em janela baixa: figuras em cima, frase no meio, texto e linha embaixo, sem um cobrir o outro */
+  .motion .hw { --u: min(1vw, (100svh - 250px) / 39); height: 100svh; margin-top: 12px; padding: 0 }
+  .motion .hw__rel { position: absolute; top: min(50%, 100% - 242px - 17 * var(--u)); left: 0; padding: 0 25vw; translate: 0 -71%; will-change: transform }
+  .motion .hw__p { display: flex; gap: .24em; font-size: calc(12 * var(--u)); line-height: 1; white-space: nowrap }
+  .motion .hw__loop { display: block; position: absolute; left: 20.5%; bottom: calc(100% + 3.4 * var(--u)); width: calc(36.8 * var(--u)); max-width: none } .motion .hw__loop--2 { left: calc(100% + 6 * var(--u)); top: 55%; bottom: auto; width: calc(13 * var(--u)); rotate: 60deg }
+  .motion .hw__s { display: block; rotate: none; translate: -50% 0; bottom: auto; right: auto } .motion .hw__s--1 { left: 17.5%; top: calc(-10.55 * var(--u)); width: calc(9.3 * var(--u)) } .motion .hw__s--2 { left: 50%; top: 92%; width: calc(11.62 * var(--u)) } .motion .hw__s--3 { left: 79%; top: calc(-12.75 * var(--u)); width: calc(12.4 * var(--u)) }
+  .motion .hw__copy { position: absolute; left: 8vw; bottom: max(60px, 50% - 16 * var(--u) - 10rem); margin: 0; max-width: 30.5em; line-height: 1.4; text-align: left }
+  /* A linha para antes da pata e continua, apagada, depois dela; os 270px guardam o lugar do botão de emergência */
+  .motion .hw__bar { display: block; position: absolute; inset: auto max(8vw + 30px, 270px) 26px 8vw; height: 2px }
+  .hw__bar i, .hw__bar::after { position: absolute; inset: 0; border-radius: 2px; background: currentColor } .hw__bar i { transform: scaleX(var(--p, 0)); transform-origin: 0 0 } .hw__bar::after { content: ""; left: calc(var(--p, 0) * 100% + 38px); right: -30px; opacity: .2 }
+  .hw__bar .paw { position: absolute; left: calc(var(--p, 0) * 100% + 8px); top: 50%; width: 22px; translate: 0 -50%; rotate: calc(var(--p, 0) * 360deg) }
 }
-@media (min-width: 1025px) and (max-height: 760px) { .motion .hw__copy { top: auto; bottom: 48px } }
 
 /* 4. Leque de fotos */
 .fan { position: relative; z-index: 1; padding: var(--space) clamp(20px, 5vw, 60px) clamp(1.5rem, 3vw, 3rem); overflow: hidden }
