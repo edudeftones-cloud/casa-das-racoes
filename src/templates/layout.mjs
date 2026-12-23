@@ -74,7 +74,8 @@ export function footerHome(k) {
 <div><p class="bf__tag">plantão 24h</p><h2 data-wiggle="1">bicho passou mal?</h2>${acao(k, { canal: 'ligar', lugar: 'rodape', cls: 'bf__link', dentro: `<span>ligar para o plantão</span>${underline}` })}${link(root + 'emergencia/', 'quando correr para cá')}</div>
 <div><p class="bf__tag">a loja</p><h2 class="bf__ad">${site.endereco.rua}<br>${site.endereco.bairro}, ${site.endereco.cidade}</h2>${link(maps(site), 'Google Maps', 1)}</div>
 <div><p class="bf__tag">contato</p><h2>${acao(k, { tipo: 'loja', texto: oi(site), lugar: 'rodape', cls: 'bf__mail', dentro: contato(site, 'loja').exibir }).replace('<a', '<a data-wiggle="1"')}<a data-wiggle="1" href="${site.redes.instagram}" target="_blank" rel="noopener">@casadasracoescpa</a></h2><p class="bigfoot__note">Loja e banho de segunda a sábado, das 8h às 18h. Plantão veterinário todos os dias, 24 horas.${marca(k, 'horarios')}</p><p class="bigfoot__note">${quem(k)}<br>${rt(k)}</p>${soc(site)}</div></div>
-<div class="bigfoot__logo"><p aria-hidden="true">${paw()}<span>${site.marca}</span></p>${['boom', 'smiley', 'heartc', 'cem', 'hands', 'camera'].map((s, i) => `<span class="fs fs--${i}">${sticker(s)}</span>`).join('')}</div></div></footer>`;
+<div class="bigfoot__logo"><div class="bf__fs" aria-hidden="true">${['boom', 'smiley', 'heartc', 'cem', 'hands', 'camera'].map((s, i) => `<span class="fs fs--${i}">${sticker(s)}</span>`).join('')}</div><p aria-hidden="true">${paw()}<span>${site.marca}</span></p></div>
+<p class="bf__end">© ${k.year} ${site.marca}.${site.demo ? ' Site de demonstração.' : ''}</p></div></footer>`;
 }
 
 export function shell(k, { page, title, desc, path, body, foot = footer(k), css = [], js = [], libs = [], ld = [], og = 'home_flowers', noindex = false, preload = '' }) {

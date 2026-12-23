@@ -1,5 +1,5 @@
-import { $, $$, root, product, add, open, toast, calm, getCart } from './core.js?v=0ca1f1ba';
-import { money } from './logic.js?v=0ca1f1ba';
+import { $, $$, root, product, add, open, toast, calm, getCart } from './core.js?v=abdd6778';
+import { money } from './logic.js?v=abdd6778';
 const p = product($('[data-product]').dataset.product), out = $('[data-qty]'), addBtn = $('[data-pdp-add]'); let n = 1;
 const [minus, plus] = $$('[data-q]');
 const draw = () => { out.textContent = n; $('[data-sum]', addBtn).textContent = money(p.preco * n); minus.disabled = n <= 1; plus.disabled = n >= p.estoque; };

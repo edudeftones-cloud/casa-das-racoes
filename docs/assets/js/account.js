@@ -1,6 +1,6 @@
-import { $, site, db, getUser, renderUser, bindForm, toast } from './core.js?v=0ca1f1ba';
-import { money, orderText, esc, validators as V } from './logic.js?v=0ca1f1ba';
-import { linkContato } from './contato.js?v=0ca1f1ba';
+import { $, site, db, getUser, renderUser, bindForm, toast } from './core.js?v=abdd6778';
+import { money, orderText, esc, validators as V } from './logic.js?v=abdd6778';
+import { linkContato } from './contato.js?v=abdd6778';
 const falar = o => { const x = orderText(o, site.marca), l = linkContato(site, 'pedido', 'whatsapp', x); return l ? `target="_blank" rel="noopener" href="${esc(l)}"` : `href="../emergencia/" data-demo="whatsapp" data-msg="${esc(x)}"`; };
 const form = $('[data-login]'), box = $('[data-logged]'), empty = $('[data-orders]').innerHTML;
 function draw() {

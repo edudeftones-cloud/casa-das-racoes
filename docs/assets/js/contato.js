@@ -1,5 +1,5 @@
 // Contato da loja num lugar só: texto, ligação e WhatsApp saem do mesmo número (site.json > contato).
-import { maskPhone, waLink } from './logic.js?v=0ca1f1ba';
+import { maskPhone, waLink } from './logic.js?v=abdd6778';
 
 /** tipo: 'plantao', 'loja' ou 'pedido'. Sem número próprio, a loja usa o do plantão. */
 export function contato(site, tipo) {

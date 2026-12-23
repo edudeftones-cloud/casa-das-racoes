@@ -152,6 +152,17 @@ t('medição: conta o toque e, com o serviço fora do ar, o link segue funcionan
 t('etiqueta "a confirmar" tem o mesmo tamanho em toda parte', async p => {
   await p.goto(B); const h = await p.locator('main .aconfirmar').evaluateAll(l => l.map(e => Math.round(e.getBoundingClientRect().height))); assert.ok(h.length > 3 && Math.max(...h) <= 22, String(h));
 });
+for (const [w, h] of [[1920, 1080], [1440, 900], [1024, 768], [768, 1024], [390, 844], [320, 640]]) t(`rodapé: nome inteiro, centralizado e descoberto em ${w}px`, async p => {
+  await p.goto(B); await p.evaluate(() => document.fonts.ready); for (let i = 0; i < 3; i++) { await p.evaluate(() => scrollTo({ top: 1e7, behavior: 'instant' })); await p.waitForTimeout(900); }
+  const m = await p.evaluate(() => {
+    const cx = document.querySelector('.bigfoot__in').getBoundingClientRect(), n = document.querySelector('.bigfoot__logo p'), s = n.querySelector('span'), t = s.getBoundingClientRect(), pata = n.querySelector('.paw').getBoundingClientRect(), g = document.createElement('canvas').getContext('2d'), e = getComputedStyle(n);
+    g.font = `${e.fontWeight} ${e.fontSize} ${e.fontFamily}`; const q = g.measureText(s.textContent), r = document.createRange(); r.selectNodeContents(s); const base = r.getBoundingClientRect().top + q.fontBoundingBoxAscent;
+    const nome = { l: pata.left, r: t.right, t: Math.min(pata.top, base - q.actualBoundingBoxAscent), b: Math.max(pata.bottom, base + q.actualBoundingBoxDescent) };
+    const sobre = [...document.querySelectorAll('.fs, .sos, .barra')].filter(x => x.getClientRects().length).filter(x => { const k = x.getBoundingClientRect(); return k.left < nome.r && k.right > nome.l && k.top < nome.b - 4 && k.bottom > nome.t + 4; }).map(x => x.getAttribute('class'));
+    return { esq: nome.l - cx.left, dir: cx.right - nome.r, largura: (nome.r - nome.l) / cx.width, folga: cx.bottom - nome.b, sobre };
+  });
+  assert.deepEqual(m.sobre, [], 'por cima do nome'); assert.ok(Math.abs(m.esq - m.dir) <= 10 && m.largura > .82 && m.dir >= 10 && m.folga >= 10, JSON.stringify(m));
+}, { viewport: { width: w, height: h } });
 t('computador: botão flutuante leva à emergência', async p => {
   await p.goto(B); assert.ok(await p.locator('.barra').isHidden()); await p.click('.sos'); await p.waitForURL('**/emergencia/'); assert.equal(await p.locator('.sos').count(), 0);
   await p.evaluate(() => document.querySelector('main a[href^="tel:"]').addEventListener('click', e => e.preventDefault())); await p.click('main a[href^="tel:"]'); assert.match(await p.innerText('.toast'), /99324-8797/);
