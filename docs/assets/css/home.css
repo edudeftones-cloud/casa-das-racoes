@@ -355,10 +355,6 @@ em.word { letter-spacing: -.03em }
 .clinica__pic img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; box-shadow: 0 24px 50px -28px rgb(60 30 10 / .6) }
 .clinica__pic figcaption { position: absolute; left: 18px; bottom: -16px; padding: .5rem 1rem; border-radius: 99px; background: var(--orange); color: var(--ink); font: 800 .95rem/1.2 var(--display); rotate: 3deg }
 .clinica__txt .h-xl { color: var(--forest) }
-.vets { display: grid; gap: .7rem; margin: 1.8rem 0 1.4rem; padding: 0; list-style: none }
-.vets li { display: flex; align-items: center; gap: .9rem }
-.vets__av { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--lime) } .vets__av .paw { width: 26px; color: var(--royal) }
-.vets b { display: block; font: 900 1.2rem/1.2 var(--display); color: var(--forest) } .vets small { color: var(--muted); font-size: .95rem }
 .clinica__info { display: grid; grid-template-columns: repeat(3, auto); gap: 1.4rem; margin: 0 0 1.8rem; padding: 1.1rem 0; border-block: 1px solid rgb(60 30 10 / .15) }
 .clinica__info dt { font-size: .8rem; font-weight: 700; color: var(--maroon) } .clinica__info dd { margin: .15rem 0 0; font-weight: 600; line-height: 1.35 }
 .clinica__ctas { display: flex; flex-wrap: wrap; gap: .6rem }

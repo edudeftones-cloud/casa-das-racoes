@@ -2,7 +2,7 @@
 import * as pw from 'playwright'; import fs from 'node:fs'; import assert from 'node:assert/strict'; import { filterProducts } from '../src/js/logic.js';
 const B = process.env.URL_BASE || `http://localhost:4173${JSON.parse(fs.readFileSync('src/data/site.json', 'utf8')).basePath}`, axe = fs.readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 const N = process.env.NAVEGADOR || 'chrome'; // chrome, msedge, firefox ou webkit (Safari)
-const b = await (['firefox', 'webkit'].includes(N) ? pw[N].launch() : pw.chromium.launch({ channel: N })), PAGES = ['', 'loja/', 'loja/cama-nuvem/', 'sobre/', 'contato/', 'carrinho/', 'pedido/', 'conta/', 'nao-existe']; const T = [];
+const b = await (['firefox', 'webkit'].includes(N) ? pw[N].launch() : pw.chromium.launch({ channel: N })), PAGES = ['', 'loja/', 'loja/cama-nuvem/', 'sobre/', 'contato/', 'emergencia/', 'carrinho/', 'pedido/', 'conta/', 'nao-existe']; const T = [];
 const produtos = JSON.parse(fs.readFileSync('src/data/products.json', 'utf8')), cats = JSON.parse(fs.readFileSync('src/data/categories.json', 'utf8')), catalogo = produtos.map(x => ({ ...x, catNome: cats.find(c => c.id === x.cat).nome }));
 const t = (n, f, o = {}) => T.push([n, f, o]);
 const buy = async p => { await p.goto(B + 'loja/cama-nuvem/'); await p.click('[data-pdp-add]'); await p.waitForSelector('#cart[open]'); };
@@ -15,7 +15,7 @@ t('compra completa com recibo, conta e texto escapado', async p => {
   await p.click('[data-place]'); assert.match(await p.textContent('#nome-e'), /nome/i); assert.equal(await p.evaluate(() => document.activeElement.id), 'nome');
   await fill(p, DADOS); assert.equal(await p.inputValue('#cep'), '05435-000'); assert.equal(await p.inputValue('#telefone'), '(11) 98765-4321');
   await p.click('[data-place]'); await p.waitForURL('**/pedido/'); const r = await p.innerText('.receipt'); assert.match(r, /CR-\d{8}/); assert.match(r, /349,90/); assert.equal(await p.locator('.receipt h1 b').count(), 0);
-  const wa = await p.getAttribute('.receipt a[target]', 'href'); assert.ok(decodeURIComponent(wa).includes('1x cama nuvem'));
+  assert.ok((await p.getAttribute('.receipt [data-demo]', 'data-msg')).includes('1x cama nuvem'));
   await p.reload(); assert.match(await p.innerText('.receipt'), /CR-/); assert.ok(await p.locator('[data-cart-count]').isHidden());
   await p.goto(B + 'conta/'); assert.equal(await p.locator('.ord').count(), 1);
 });
@@ -90,6 +90,29 @@ t('celular: barra fixa finaliza a compra e o número é copiado', async p => {
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForSelector('[data-cobar]:not([inert])'); assert.match(await p.innerText('[data-bar-total]'), /29,90/); await p.click('[data-cobar] button'); await p.waitForURL('**/pedido/');
   const n = await p.innerText('.receipt__id code'); await p.click('[data-copy]'); assert.equal(await p.evaluate(() => window.copied), n); assert.match(await p.innerText('[data-copy]'), /copiado/);
 }, { viewport: { width: 390, height: 844 }, hasTouch: true });
+// A mesma montagem com o número ainda sem confirmação, servida em outra porta.
+const D = B.replace(':4173', ':4174'), CEL = { viewport: { width: 375, height: 667 }, hasTouch: true };
+t('aviso: emergência explica, fecha com Esc e devolve o foco', async p => {
+  await p.goto(D); await p.waitForTimeout(400); const l = p.locator('.hero__ctas .btn--sos'); await l.click(); await p.waitForSelector('#demo[open]'); assert.match(await p.innerText('#demo'), /demonstração/i);
+  await p.keyboard.press('Escape'); await p.waitForSelector('#demo', { state: 'hidden' }); assert.ok(await l.evaluate(e => e === document.activeElement));
+});
+t('aviso: agendamento mostra a mensagem como texto', async p => {
+  await p.goto(D + '#agendar'); await fill(p, { pet: 'Thor', tutor: '<img src=x onerror=alert(1)>', dia: '2027-01-05' }); await p.click('[data-form=agenda] [type=submit]'); await p.waitForSelector('#demo[open]');
+  const m = await p.innerText('#demo blockquote'); assert.match(m, /Thor/); assert.match(m, /<img src=x/); assert.equal(await p.locator('#demo blockquote img').count(), 0);
+});
+t('aviso: sem JavaScript leva à explicação', async p => {
+  await p.goto(D); await p.click('.hero__ctas .btn--sos'); await p.waitForURL('**/emergencia/#demonstracao'); assert.ok(await p.isVisible('#demonstracao')); assert.equal(await p.locator('main h2:visible').count(), 4);
+}, { javaScriptEnabled: false });
+t('pedido de exemplo não abre o WhatsApp da loja', async p => {
+  await buy(p); await p.goto(B + 'carrinho/'); await p.check('[value=retirada]'); await fill(p, { nome: 'Ana', telefone: '1133334444' }); await p.click('[data-place]'); await p.waitForURL('**/pedido/');
+  assert.equal(p.context().pages().length, 1); assert.match(await p.innerText('.receipt'), /nada foi enviado à loja/i); await p.click('.receipt [data-demo]'); assert.match(await p.innerText('#demo blockquote'), /cama nuvem/);
+});
+t('agendamento abre o WhatsApp certo', async p => {
+  await p.goto(B + '#agendar'); await fill(p, { pet: 'Thor', tutor: 'Ana', dia: '2027-01-05' }); const [j] = await Promise.all([p.context().waitForEvent('page'), p.click('[data-form=agenda] [type=submit]')]); await j.waitForURL(/wa\.me\/5564993248797\?text=/);
+});
+t('emergência: ligar aparece sem rolar no celular', async p => {
+  await p.goto(B + 'emergencia/'); const b = await p.locator('main a[href^="tel:"]').first().boundingBox(); assert.ok(b.y > 0 && b.y + b.height <= 667, JSON.stringify(b));
+}, CEL);
 for (const m of [0, 1]) for (const u of PAGES) t(`axe ${m ? 'celular' : 'desktop'} /${u}`, async p => {
   await p.goto(B + u); await p.waitForTimeout(400); await p.evaluate(axe); const r = await p.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })); assert.deepEqual(r.violations.map(v => `${v.id} x${v.nodes.length}: ${v.nodes[0].target} ${v.nodes[0].any[0]?.message ?? ''}`), []);
 }, { reducedMotion: 'reduce', ...(m ? { viewport: { width: 390, height: 844 } } : {}) });
@@ -103,5 +126,5 @@ t('links internos, imagens, h1 único e metadados', async p => {
 });
 
 const only = process.argv[2]; const list = T.filter(x => !only || x[0].includes(only)); let fail = 0, i = 0;
-await Promise.all(Array.from({ length: +process.env.ABAS || 6 }, async () => { while (i < list.length) { const [n, f, o] = list[i++], c = await b.newContext({ viewport: { width: 1440, height: 900 }, ...o }), er = []; await c.route(/wa\.me|whatsapp\.com/, x => x.fulfill({ status: 200, contentType: 'text/html', body: '' })); /* nenhum teste abre conversa de verdade */ const p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => !/Skipped ViewTransition due to document being hidden/.test(e.message) && er.push(e.message)); /* aviso do Firefox: o teste roda em aba de fundo */ p.on('console', m => m.type() === 'error' && !/404|Skipped ViewTransition due to document being hidden/.test(m.text()) && er.push(m.text())); try { await f(p); assert.deepEqual(er, []); console.log('ok  ', n); } catch (e) { fail++; console.log('FALHOU', n, '\n      ', e.message.split('\n').slice(0, 14).join('\n       ')); } await c.close(); } }));
+await Promise.all(Array.from({ length: +process.env.ABAS || 6 }, async () => { while (i < list.length) { const [n, f, o] = list[i++], c = await b.newContext({ viewport: { width: 1440, height: 900 }, ...o }), er = []; await c.route(/wa\.me|whatsapp\.com/, x => x.fulfill({ status: 200, contentType: 'text/html', body: '' })); /* nenhum teste abre conversa de verdade */ const p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => !/(Skipped ViewTransition due to document being hidden|Transition was aborted because of invalid state)/.test(e.message) && er.push(e.message)); /* aviso do Firefox: o teste roda em aba de fundo */ p.on('console', m => m.type() === 'error' && !/404|(Skipped ViewTransition due to document being hidden|Transition was aborted because of invalid state)/.test(m.text()) && er.push(m.text())); try { await f(p); assert.deepEqual(er, []); console.log('ok  ', n); } catch (e) { fail++; console.log('FALHOU', n, '\n      ', e.message.split('\n').slice(0, 14).join('\n       ')); } await c.close(); } }));
 await b.close(); console.log(`\n${list.length - fail}/${list.length} passaram`); process.exit(fail ? 1 : 0);

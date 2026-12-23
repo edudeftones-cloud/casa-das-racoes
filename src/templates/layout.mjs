@@ -1,4 +1,8 @@
 import { icon, paw, sticker, underline } from './art.mjs';
+import { contato, linkContato } from '../js/contato.js';
+export const SOS = 'EMERGÊNCIA: preciso de atendimento veterinário agora.';
+export const oi = site => `Oi, ${site.marca}! Tenho uma dúvida sobre o meu pet.`;
+export const vet = v => v.crmv ? 'Médico veterinário · ' + v.crmv : 'Médica veterinária';
 export const cap = s => s[0].toUpperCase() + s.slice(1);
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -10,6 +14,11 @@ export function kit(ctx, root) {
     return `<img src="${src(mid)}" srcset="${m.widths.map(w => `${src(w)} ${w}w`).join(', ')}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''}${style ? ` style="${style}"` : ''}${eager ? '' : ' loading="lazy"'}${prio ? ' fetchpriority="high"' : ''} decoding="async">`;
   };
   return { root, img, ...ctx, btn: (href, t, cls = '', ic = 'arrow') => `<a class="btn ${cls}" href="${root}${href}"><span>${t}</span>${icon(ic)}</a>` };
+}
+/** Botão ou link de contato. Sem número confirmado, só explica que é demonstração. */
+export function acao(k, { tipo = 'plantao', canal = 'whatsapp', texto = '', lugar, cls = '', aria = '', dentro }) {
+  const l = linkContato(k.site, tipo, canal, texto);
+  return `<a${cls ? ` class="${cls}"` : ''} data-m="${canal}" data-lugar="${lugar}"${aria ? ` aria-label="${esc(aria)}"` : ''} ${l ? `href="${esc(l)}"${canal === 'whatsapp' ? ' target="_blank" rel="noopener"' : ''}` : `href="${k.root}emergencia/#demonstracao" data-demo="${canal}" data-msg="${esc(texto)}"`}>${dentro}</a>`;
 }
 const NAV = [['', 'Início', 'home'], ['loja/', 'Loja', 'loja'], ['#agendar', 'Agendar', 'agendar'], ['sobre/', 'A clínica', 'sobre'], ['contato/', 'Contato', 'contato']];
 const iconBtn = (act, label, ic, extra = '', cls = '') => `<button type="button" class="ibtn ${cls}" data-act="${act}" aria-label="${label}">${ic}${extra}</button>`;
@@ -32,32 +41,33 @@ export function header(k, page) {
 }
 
 export function dialogs(k) {
-  const { root, site, wa } = k;
+  const { root, site } = k;
   const head = (t, id) => `<div class="drawer__head"><h2 id="${id}">${t}</h2><button type="button" class="ibtn" data-close aria-label="Fechar">${icon('x')}</button></div>`;
   return `<dialog class="drawer" id="cart" aria-labelledby="cart-t">${head('seu carrinho', 'cart-t')}<div class="drawer__body" data-cart-body data-lenis-prevent></div><div class="drawer__foot" data-cart-foot></div></dialog>
 <dialog class="drawer" id="wish" aria-labelledby="wish-t">${head('seus favoritos', 'wish-t')}<div class="drawer__body" data-wish-body data-lenis-prevent></div></dialog>
 <dialog class="searchbox" id="search" aria-label="Buscar na loja"><form action="${root}loja/" method="get" role="search">${icon('search')}<input type="search" name="q" placeholder="Buscar ração, petiscos, brinquedos..." aria-label="O que você procura?" autocomplete="off"><button class="btn btn--sm" type="submit">Buscar</button></form><div class="searchbox__res" data-search-res aria-live="polite"></div></dialog>
-<dialog class="mmenu" id="menu" aria-label="Menu"><button type="button" class="ibtn" data-close aria-label="Fechar menu">${icon('x')}</button><nav aria-label="Menu do celular">${NAV.map(([h, t]) => `<a href="${root}${h || './'}">${t}</a>`).join('')}</nav><a class="btn btn--sos" href="${k.sos}" target="_blank" rel="noopener"><span>Emergência 24h</span>${icon('whatsapp')}</a><button type="button" class="mmenu__search" data-act="search">${icon('search')} Buscar na loja</button><a class="btn btn--lime" href="${wa}" target="_blank" rel="noopener"><span>Chamar no WhatsApp</span>${icon('whatsapp')}</a>${sticker('smiley')}</dialog>
+<dialog class="mmenu" id="menu" aria-label="Menu"><button type="button" class="ibtn" data-close aria-label="Fechar menu">${icon('x')}</button><nav aria-label="Menu do celular">${NAV.map(([h, t]) => `<a href="${root}${h || './'}">${t}</a>`).join('')}<a href="${root}emergencia/">Emergência</a></nav>${acao(k, { canal: 'ligar', lugar: 'menu', cls: 'btn btn--sos', dentro: `<span>Ligar para o plantão</span>${icon('tel')}` })}<button type="button" class="mmenu__search" data-act="search">${icon('search')} Buscar na loja</button>${acao(k, { tipo: 'loja', texto: oi(site), lugar: 'menu', cls: 'btn btn--lime', dentro: `<span>Chamar no WhatsApp</span>${icon('whatsapp')}` })}${sticker('smiley')}</dialog>
+<dialog class="demo-d" id="demo" aria-labelledby="demo-t"><h2 id="demo-t">isto é uma demonstração</h2><p data-demo-txt></p><blockquote data-demo-msg hidden></blockquote><button type="button" class="btn" data-close><span>entendi</span></button></dialog>
 <div class="toasts" role="status" aria-live="polite"></div>`;
 }
 const soc = s => `<div class="social">${[['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['tiktok', 'TikTok'], ['facebook', 'Facebook']].filter(([i]) => s.redes[i]).map(([i, l]) => `<a href="${s.redes[i]}" aria-label="${l}">${icon(i)}</a>`).join('')}</div>`;
-export const maps = s => `https://www.google.com/maps/search/?api=1&query=${s.endereco.lat},${s.endereco.lng}`;
+export const maps = s => `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`${s.endereco.rua}, ${s.endereco.bairro}, ${s.endereco.cidade} - ${s.endereco.uf}, ${s.endereco.cep}`)}`;
 
 export function footer(k) {
   const { root, site } = k, col = (t, l) => `<div><h2 class="tag">${t}</h2><ul>${l.map(([h, n]) => `<li><a href="${root}${h || './'}">${n}</a></li>`).join('')}</ul></div>`;
   return `<footer class="foot"><div class="foot__grid"><div class="foot__brand"><p class="foot__logo"><img src="${root}assets/marca/logo-480.webp" width="240" height="131" alt="${site.marca}" loading="lazy"></p><p>${site.slogan}</p></div>
 ${col('loja', [['loja/', 'Todos os produtos'], ['loja/?categoria=petiscos', 'Ração e petiscos'], ['loja/?categoria=brinquedos', 'Brinquedos'], ['loja/?categoria=camas', 'Caminhas']])}
-${col('a casa', [['sobre/', 'A clínica'], ['#agendar', 'Agendar'], ['contato/', 'Contato'], ['carrinho/', 'Seu carrinho'], ['', 'Página inicial']])}
-<div><h2 class="tag">fale com a gente</h2><p><a href="${k.wa}" target="_blank" rel="noopener">WhatsApp (64) 9324-8797</a><br><b>Plantão 24h todos os dias</b></p><p>${site.endereco.rua}<br>${site.endereco.bairro}</p>${soc(site)}</div></div>
+${col('a casa', [['emergencia/', 'Emergência'], ['sobre/', 'A clínica'], ['#agendar', 'Agendar'], ['contato/', 'Contato'], ['carrinho/', 'Seu carrinho'], ['', 'Página inicial']])}
+<div><h2 class="tag">fale com a gente</h2><p>${acao(k, { tipo: 'loja', texto: oi(site), lugar: 'rodape', dentro: `WhatsApp ${contato(site, 'loja').exibir}` })}<br><b>Plantão 24h todos os dias</b></p><p>${site.endereco.rua}<br>${site.endereco.bairro}</p>${soc(site)}</div></div>
 <div class="foot__end"><span>© ${k.year} ${site.marca}.${site.demo ? ' Loja de demonstração.' : ''}</span><span>Caiapônia-GO · CRMV-GO 08270</span></div></footer>`;
 }
 export function footerHome(k) {
-  const { root, site, wa } = k;
+  const { root, site } = k;
   const link = (h, t, ext) => `<a class="bf__link" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ''}><span>${t}</span>${underline}</a>`;
   return `<footer class="bigfoot"><div class="bigfoot__in"><div class="bigfoot__cols">
-<div><p class="bf__tag">plantão 24h</p><h2 data-wiggle="1">bicho passou mal?</h2>${link(k.sos, 'chamar agora no WhatsApp', 1)}</div>
+<div><p class="bf__tag">plantão 24h</p><h2 data-wiggle="1">bicho passou mal?</h2>${acao(k, { canal: 'ligar', lugar: 'rodape', cls: 'bf__link', dentro: `<span>ligar para o plantão</span>${underline}` })}<br>${link(root + 'emergencia/', 'quando correr para cá')}</div>
 <div><p class="bf__tag">a loja</p><h2 class="bf__ad">${site.endereco.rua}<br>${site.endereco.bairro}, ${site.endereco.cidade}</h2>${link(maps(site), 'Google Maps', 1)}</div>
-<div><p class="bf__tag">contato</p><h2><a class="bf__mail" data-wiggle="1" href="${wa}" target="_blank" rel="noopener">(64) 9324-8797</a><a data-wiggle="1" href="${site.redes.instagram}" target="_blank" rel="noopener">@casadasracoescpa</a></h2><p class="bigfoot__note">Loja e banho de segunda a sábado, das 8h às 18h. Plantão veterinário todos os dias, 24 horas.</p>${soc(site)}</div></div>
+<div><p class="bf__tag">contato</p><h2>${acao(k, { tipo: 'loja', texto: oi(site), lugar: 'rodape', cls: 'bf__mail', dentro: contato(site, 'loja').exibir }).replace('<a', '<a data-wiggle="1"')}<a data-wiggle="1" href="${site.redes.instagram}" target="_blank" rel="noopener">@casadasracoescpa</a></h2><p class="bigfoot__note">Loja e banho de segunda a sábado, das 8h às 18h. Plantão veterinário todos os dias, 24 horas.</p>${soc(site)}</div></div>
 <div class="bigfoot__logo"><p aria-hidden="true">${paw()}<span>${site.marca}</span></p>${['boom', 'smiley', 'heartc', 'cem', 'hands', 'camera'].map((s, i) => `<span class="fs fs--${i}">${sticker(s)}</span>`).join('')}</div></div></footer>`;
 }
 
@@ -80,7 +90,7 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/<
 ${header(k, page)}
 <main id="conteudo" tabindex="-1">${body}</main>
 ${foot}
-${page === 'carrinho' ? '' : `<a class="sos" href="${k.sos}" target="_blank" rel="noopener"><span class="sos__dot" aria-hidden="true"></span>${icon('whatsapp')}<span>Emergência <b>24h</b></span></a>`}
+${page === 'carrinho' || page === 'emergencia' ? '' : `<a class="sos" href="${root}emergencia/"><span class="sos__dot" aria-hidden="true"></span>${icon('tel')}<span>Emergência <b>24h</b></span></a>`}
 ${dialogs(k)}
 </body></html>`;
 }

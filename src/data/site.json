@@ -8,7 +8,13 @@
   "basePath": "/casa-das-racoes/",
   "email": "contato@casadasracoes.example",
   "emailPedidos": "pedidos@casadasracoes.example",
-  "whatsapp": "5564932488797",
+  "contato": {
+    "plantao": {
+      "numero": "5564993248797",
+      "confirmado": true
+    },
+    "loja": null
+  },
   "formEndpoint": "",
   "endereco": {
     "rua": "Av. do Comércio, 613",

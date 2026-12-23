@@ -1,14 +1,15 @@
 import { shell, footerHome, cap } from './layout.mjs';
 import { sticker, paw, blob, underline, loop, icon, burst, spark, scribble, scene, swoop, risco } from './art.mjs';
-import { money, waLink } from '../js/logic.js';
+import { money } from '../js/logic.js';
 import { field } from './store.mjs';
-import { maps } from './layout.mjs';
+import { maps, acao, SOS, oi, vet } from './layout.mjs';
+import { contato } from '../js/contato.js';
 export const DARK = new Set(['green', 'maroon', 'royal', 'ink']);
 export const tone = c => DARK.has(c) ? 'on-dark' : 'on-light';
 export const altOf = p => `${cap(p.nome)}: ${p.catNome}`;
 
 export function home(k) {
-  const { root, img, btn, site, cats, products, wa } = k, sos = waLink(site.whatsapp, `EMERGÊNCIA: preciso de atendimento veterinário agora.`), ext = (h, t, cls = '', ic = 'whatsapp') => `<a class="btn ${cls}" href="${h}" target="_blank" rel="noopener"><span>${t}</span>${icon(ic)}</a>`, P = id => products.find(p => p.id === id), casinha = P('casinha-aconchegante');
+  const { root, img, btn, site, cats, products } = k, ligar = (t, lugar) => acao(k, { canal: 'ligar', lugar, cls: 'btn btn--sos', dentro: `<span>${t}</span>${icon('tel')}` }), ext = (h, t, cls = '', ic = 'whatsapp') => `<a class="btn ${cls}" href="${h}" target="_blank" rel="noopener"><span>${t}</span>${icon(ic)}</a>`, P = id => products.find(p => p.id === id), casinha = P('casinha-aconchegante');
   const clips = [['jack-russell', 'Jack russell feliz no campo'], ['golden-run', 'Golden correndo perto do lago'], ['beach-trot', 'Cachorro trotando na beira do mar'], ['river-play', 'Dois cachorros brincando no rio'], ['puppy-toy', 'Filhote mordendo uma corda'], ['marsh-sniff', 'Cachorro peludo explorando o mato']];
   const letters = s => s.split(' ').map(w => `<span class="hw__w">${[...w].map(c => `<span class="hw__l">${c}</span>`).join('')}</span>`).join(' ');
   const word = (w, d, tag = 'span') => `<${tag} class="word" style="--w:${d}s">${[...w].map(c => `<span class="ltr">${c}</span>`).join('')}</${tag}>`;
@@ -22,7 +23,7 @@ export function home(k) {
   const pets = [['esq', 'l', 'au au!', 'Cachorro salsicha espiando por cima da faixa'], ['centro', 'c', 'petisco?', 'Golden retriever apoiado na caixa verde'], ['dir', 'r', 'miau.', 'Gato laranja espiando por cima da faixa']];
   const body = `
 <section class="hero" aria-label="Apresentação"><div class="hero__stage">
-<div class="hero__txt"><h1 class="hero__h" aria-label="cuidado de verdade, 24 horas"><span class="hero__l" aria-hidden="true">${word('cuidado', .2)} ${word('de', .3)}</span><span class="hero__l" aria-hidden="true">${word('verdade', .4)} ${word('24h', .6, 'em')}</span></h1><p class="hero__sub">Pet shop e clínica veterinária em Caiapônia. Bicho passou mal? Chama no WhatsApp, a qualquer hora.</p><p class="hero__ctas">${ext(sos, 'emergência 24h', 'btn--sos')}<a class="btn btn--line" href="#agendar"><span>agendar banho ou consulta</span>${icon('arrow')}</a></p></div>
+<div class="hero__txt"><h1 class="hero__h" aria-label="cuidado de verdade, 24 horas"><span class="hero__l" aria-hidden="true">${word('cuidado', .2)} ${word('de', .3)}</span><span class="hero__l" aria-hidden="true">${word('verdade', .4)} ${word('24h', .6, 'em')}</span></h1><p class="hero__sub">Pet shop e clínica veterinária em Caiapônia. Bicho passou mal? Chama no WhatsApp, a qualquer hora.</p><p class="hero__ctas">${ligar('ligar para o plantão', 'topo')}<a class="btn btn--line" href="#agendar"><span>agendar banho ou consulta</span>${icon('arrow')}</a></p></div>
 <a class="hcard hcard--l" data-tilt href="${root}loja/${casinha.id}/"><span class="hcard__img">${img('products_cozy-dog-house', 'Buldogue francês deitado ao lado de uma casinha de madeira', '(max-width:1023px) 45vw, 260px', { eager: true })}<i>${icon('ne')}</i></span><span>${cap(casinha.nome)}</span><b>${money(casinha.preco)}</b></a>
 <a class="hcard hcard--r" data-tilt href="#turma-video"><span class="hcard__img">${img('pets_pug-jaqueta', 'Pug preto de jaqueta jeans', '(max-width:1023px) 45vw, 180px', { eager: true })}<span class="hcard__play"><i>${icon('play')}</i><small>veja a turma</small></span></span></a>
 <div class="pets">${pets.map(([f, c, t, a]) => `<div class="pet pet--${c}" data-says="${t}"><div class="pet__in"><i class="pet__led"></i>${img('hero-' + f, a, c === 'c' ? '40vw' : '31vw', { eager: true, prio: c === 'c' })}</div>${c === 'c' ? over : ''}</div>`).join('')}</div></div></section>
@@ -30,7 +31,7 @@ export function home(k) {
 <nav class="nb on-dark" aria-label="Atalhos">
 <div class="nb__side" data-pop><a class="nb__shop" href="${root}loja/">${burst}<span>loja</span></a><div class="nb__box"><div class="nb__in">${[['casinha-aconchegante', 'mais vendido', 'maroon'], ['corda-cabo-de-guerra', 'brinquedos', 'pink'], ['petisco-de-amendoim', 'petiscos', 'pink']].map(([id, t, c]) => `<a class="nb__item" href="${root}loja/${id}/">${img(P(id).fotos[0], '', '75px')}<span><small class="nb__badge nb__badge--${c}">${t}</small><b>${P(id).nome}</b></span></a>`).join('')}<a class="nb__all" href="${root}loja/"><span>ver a loja toda</span></a></div></div></div>
 <button type="button" class="nb__logo" data-replay aria-label="${site.marca}: voltar ao topo"><img src="${root}assets/marca/logo-240.webp" alt="" width="240" height="131"></button>
-<div class="nb__side nb__side--r" data-pop><a class="nb__wa" href="${wa}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">${icon('whatsapp')}</a><div class="nb__box"><div class="nb__in">${k.qr}<b>chama no whatsapp</b><p>Emergência ou dúvida? Aponte a câmera do celular para o código e fale com a gente, 24 horas.</p><a class="nb__walink" href="${wa}" target="_blank" rel="noopener">conversar por aqui${underline}</a></div></div></div>
+<div class="nb__side nb__side--r" data-pop>${acao(k, { tipo: 'loja', texto: oi(site), lugar: 'atalho', cls: 'nb__wa', aria: 'Conversar no WhatsApp', dentro: icon('whatsapp') })}<div class="nb__box"><div class="nb__in">${k.qr}<b>chama no whatsapp</b><p>Emergência ou dúvida? Aponte a câmera do celular para o código e fale com a gente, 24 horas.</p>${acao(k, { tipo: 'loja', texto: oi(site), lugar: 'atalho', cls: 'nb__walink', dentro: `conversar por aqui${underline}` })}</div></div></div>
 <button type="button" class="nb__menu" data-act="menu" aria-label="Abrir menu">${icon('menu')}</button></nav><div class="nb__dim" aria-hidden="true"></div>
 
 <section class="reel" id="turma-video" aria-label="Vídeos da turma">
@@ -40,7 +41,7 @@ export function home(k) {
 <div class="reel__ctl"><button type="button" data-reel="toggle" aria-label="Pausar vídeos">${icon('pause', 'i-pause')}${icon('playo', 'i-play')}</button><div class="reel__seg">${clips.map(([, l], i) => `<button type="button" data-clip="${i}" aria-label="Vídeo ${i + 1} de 6: ${l}"><i></i></button>`).join('')}</div><button type="button" data-reel="full" aria-label="Tela cheia">${icon('full')}</button></div></section>
 <section class="agenda" id="agendar" aria-labelledby="ag-h"><div class="agenda__in wrap">
 <div class="agenda__txt"><h2 class="h-xl" id="ag-h">agende <em class="g">sem fila</em></h2><p class="lead">Escolha o serviço e o melhor dia. A mensagem chega pronta no nosso WhatsApp e a gente confirma o horário com você.</p>
-<a class="agenda__sos" href="${sos}" target="_blank" rel="noopener">${icon('whatsapp')}<span><b>É emergência?</b><small>Não agende: chame o plantão 24h agora</small></span>${icon('ne')}</a></div>
+<a class="agenda__sos" href="${root}emergencia/">${icon('tel')}<span><b>É emergência?</b><small>Não agende: ligue para o plantão agora</small></span>${icon('ne')}</a></div>
 <form class="panel agenda__form" data-form="agenda" novalidate><h3 class="sr">Pedir horário</h3>
 <fieldset class="chips"><legend>Serviço</legend>${[["banho","Banho e tosa","com busca e entrega em casa"],["consulta","Consulta","Dr. João Vicente e Dra. Paula"],["vacina","Vacina e vermífugo","carteirinha em dia"]].map(([v, t, d], i) => `<label><input type="radio" name="servico" value="${t}"${i ? '' : ' checked'}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}</fieldset>
 <div class="agenda__row">${field('pet', 'Nome do bicho', { attr: 'required placeholder="Thor"' })}<div class="f"><label for="especie">Quem é?</label><select id="especie" name="especie"><option>Cachorro</option><option>Gato</option><option>Outro</option></select></div><div class="f"><label for="porte">Porte</label><select id="porte" name="porte"><option>Pequeno</option><option selected>Médio</option><option>Grande</option></select></div></div>
@@ -52,9 +53,9 @@ ${field('tutor', 'Seu nome', { ac: 'name', attr: 'required' })}
 <section class="clinica" id="clinica" aria-labelledby="cl-h"><div class="clinica__in wrap">
 <figure class="clinica__pic"><img src="${root}assets/marca/fachada-900.webp" width="900" height="900" alt="Fachada laranja da Casa das Rações com a equipe na porta" loading="lazy" decoding="async"><figcaption>Av. do Comércio, 613 · Caiapônia</figcaption></figure>
 <div class="clinica__txt"><h2 class="h-xl" id="cl-h">veterinário <em class="g">de verdade</em></h2><p class="lead">Seu bicho é atendido por quem tem registro no conselho. De dia na clínica, de madrugada no plantão.</p>
-<ul class="vets">${site.veterinarios.map(v => `<li><span class="vets__av" aria-hidden="true">${paw()}</span><span><b>${v.nome}</b><small>${v.crmv ? 'Médico veterinário · ' + v.crmv : 'Médica veterinária'}</small></span></li>`).join('')}</ul>
+<ul class="vets">${site.veterinarios.map(v => `<li><span class="vets__av" aria-hidden="true">${paw()}</span><span><b>${v.nome}</b><small>${vet(v)}</small></span></li>`).join('')}</ul>
 <dl class="clinica__info"><div><dt>Plantão</dt><dd>24 horas, todos os dias</dd></div><div><dt>Loja e banho</dt><dd>Seg. a sáb., 8h às 18h</dd></div><div><dt>Endereço</dt><dd>${site.endereco.rua}, ${site.endereco.bairro}</dd></div></dl>
-<p class="clinica__ctas">${ext(sos, 'chamar o plantão', 'btn--sos')}${ext(maps(site), 'como chegar', 'btn--line', 'ne')}</p></div></div></section>
+<p class="clinica__ctas">${ligar('ligar para o plantão', 'veterinarios')}${ext(maps(site), 'como chegar', 'btn--line', 'ne').replace('<a', '<a data-m="rota" data-lugar="veterinarios"')}</p></div></div></section>
 
 
 <section class="hw" aria-labelledby="hw-h"><h2 class="sr" id="hw-h">cuidado 24 horas pertinho de você</h2>
@@ -78,6 +79,6 @@ ${scribble}`;
   return shell(k, {
     page: 'home', path: '', title: `${site.marca} | Pet shop e clínica veterinária 24h em Caiapônia`, desc: 'Pet shop e clínica veterinária em Caiapônia-GO. Plantão 24 horas, banho e tosa, consultas e loja com ração e acessórios. Peça pelo WhatsApp.', body, foot: footerHome(k), css: ['home'], js: ['home'], libs: ['gsap', 'ScrollTrigger', 'Draggable', 'InertiaPlugin', 'lenis'], og: 'home_flowers',
     preload: `<link rel="preload" as="image" href="${root}assets/img/hero-centro-900.webp" imagesrcset="${root}assets/img/hero-centro-320.webp 320w, ${root}assets/img/hero-centro-480.webp 480w, ${root}assets/img/hero-centro-900.webp 900w" imagesizes="40vw">`,
-    ld: [{ '@context': 'https://schema.org', '@type': ['PetStore', 'VeterinaryCare'], name: site.marca, url: site.url, telephone: '+' + site.whatsapp, address: { '@type': 'PostalAddress', streetAddress: site.endereco.rua, addressLocality: site.endereco.cidade, addressRegion: site.endereco.uf, postalCode: site.endereco.cep, addressCountry: 'BR' }, geo: { '@type': 'GeoCoordinates', latitude: site.endereco.lat, longitude: site.endereco.lng } }]
+    ld: [{ '@context': 'https://schema.org', '@type': ['PetStore', 'VeterinaryCare'], name: site.marca, url: site.url, ...(contato(site, 'plantao').ativo ? { telephone: '+' + contato(site, 'plantao').numero } : {}), address: { '@type': 'PostalAddress', streetAddress: site.endereco.rua, addressLocality: site.endereco.cidade, addressRegion: site.endereco.uf, postalCode: site.endereco.cep, addressCountry: 'BR' }, geo: { '@type': 'GeoCoordinates', latitude: site.endereco.lat, longitude: site.endereco.lng } }]
   });
 }

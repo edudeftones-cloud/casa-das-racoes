@@ -1,5 +1,5 @@
-import { $, $$, root, site, bindForm, send, getUser, calm, pawSvg } from './core.js';
-import { isOpen, validators as V, waLink } from './logic.js';
+import { $, $$, root, site, bindForm, send, getUser, calm, pawSvg, abrirZap } from './core.js';
+import { isOpen, validators as V } from './logic.js';
 const st = $('[data-status]'), h = site.horario, tick = () => { const on = isOpen(h); st.classList.toggle('on', on); $('span', st).textContent = on ? `aberto agora · fechamos às ${h.fecha}h` : `fechado agora · ${h.texto.toLowerCase()}`; }; tick(); setInterval(tick, 60000);
 
 const form = $('[data-form=contact]'), body = $('[data-form-body]'), sent = $('[data-sent]'), msg = form.mensagem, ph = { geral: 'Conta pra gente…', banho: 'Nome e porte do bicho, e o melhor dia.', consulta: 'O que o bicho está sentindo? Desde quando?', pedido: 'O que aconteceu com o pedido?', produto: 'Qual produto procura? Para qual bicho?' };
@@ -9,7 +9,7 @@ const count = () => { $('[data-chars]').textContent = msg.value.length; $('.coun
 const u = getUser(); if (u) form.nome.value = u.nome;
 form.addEventListener('submit', async e => {
   e.preventDefault(); const err = $('[data-form-err]'); err.textContent = ''; if (!valid()) return; const b = $('[type=submit]', form); b.setAttribute('aria-disabled', 'true');
-  try { const t = $('[name=assunto]:checked', form).nextElementSibling.textContent, p = form.assunto.value === 'pedido' && form.pedido.value.trim() ? `\nPedido: ${form.pedido.value.trim()}` : ''; window.open(waLink(site.whatsapp, `Olá, ${site.marca}! Sou ${form.nome.value.trim()}.\nAssunto: ${t}${p}\n\n${msg.value.trim()}`), '_blank', 'noopener'); body.hidden = true; $('p', sent).textContent = `Valeu, ${form.nome.value.split(' ')[0]}! A mensagem abriu no WhatsApp: é só tocar em enviar.`; sent.hidden = false; sent.focus(); }
+  try { const t = $('[name=assunto]:checked', form).nextElementSibling.textContent, p = form.assunto.value === 'pedido' && form.pedido.value.trim() ? `\nPedido: ${form.pedido.value.trim()}` : ''; const feito = abrirZap('loja', `Olá, ${site.marca}! Sou ${form.nome.value.trim()}.\nAssunto: ${t}${p}\n\n${msg.value.trim()}`); body.hidden = true; $('p', sent).textContent = `Valeu, ${form.nome.value.split(' ')[0]}! ${feito === 'aberto' ? 'A mensagem abriu no WhatsApp: é só tocar em enviar.' : 'Demonstração: nada foi enviado à loja.'}`; sent.hidden = false; sent.focus(); }
   catch { err.textContent = 'Não conseguimos enviar agora. Sua mensagem continua aqui, tente de novo.'; } finally { b.removeAttribute('aria-disabled'); }
 });
 $('[data-again]').addEventListener('click', () => { form.reset(); topic(); count(); sent.hidden = true; body.hidden = false; form.nome.focus(); });

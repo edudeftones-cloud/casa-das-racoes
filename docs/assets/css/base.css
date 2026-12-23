@@ -275,3 +275,9 @@ dialog::backdrop { background: rgb(17 24 39 / .4); animation: fade .3s }
 .sos__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--lime) }
 @media (hover: hover) { .sos:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -10px rgb(120 20 20 / .75) } }
 .mmenu .btn--sos { margin-top: .75rem }
+.demo-d { width: min(460px, 100vw - 32px); margin: auto; padding: 1.75rem; border-radius: 28px; background: var(--bg) } .demo-d[open] { animation: pop .35s var(--out) }
+.demo-d h2 { font-size: 1.6rem; line-height: 1.1 } .demo-d p { margin: .75rem 0 0 } .demo-d blockquote { margin: 1rem 0 0; padding: 1rem; border-radius: 16px; background: #fff; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9375rem } .demo-d .btn { margin-top: 1.25rem }
+.vets { display: grid; gap: .7rem; margin: 1.8rem 0 1.4rem; padding: 0; list-style: none }
+.vets li { display: flex; align-items: center; gap: .9rem }
+.vets__av { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--lime) } .vets__av .paw { width: 26px; color: var(--royal) }
+.vets b { display: block; font: 900 1.2rem/1.2 var(--display); color: var(--forest) } .vets small { color: var(--muted); font-size: .95rem }

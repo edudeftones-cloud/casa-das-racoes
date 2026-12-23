@@ -83,3 +83,11 @@
 .vteam__all { background: var(--mint) !important; box-shadow: none !important; border: 1.5px dashed rgb(60 30 10 / .25) }
 .rules li > em .paw { width: 44px; color: var(--accent) }
 @media (max-width: 899px) { .vteam ul { grid-template-columns: 1fr } }
+
+/* Emergência: sem animação, para abrir rápido */
+.emer { padding-block: 2rem 1.5rem } .emer h1 { font-size: clamp(2.6rem, 7vw, 5.5rem) } .emer .lead { margin-top: .75rem }
+.emer__a { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem } .emer__a .btn { min-height: 56px; padding-inline: 1.75rem; font-size: 1.125rem }
+.emer__n { margin-top: 1rem; font: 800 1.75rem/1.1 var(--display) } .emer__end { margin-top: .75rem } .emer__demo { margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 16px; background: #fff }
+.emer__g { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding-bottom: 4rem } .emer__g h2 { font-size: 1.6rem; line-height: 1.1 } .emer__g .panel > :not(h2) { margin-top: 1rem }
+.emer__s li, .emer__o li { padding: .55rem 0; border-top: 1px solid rgb(60 30 10 / .12); font-size: 1.0625rem; font-weight: 600 } .emer__o { padding-left: 1.4rem; list-style: decimal }
+@media (max-width: 699px) { .emer__g { grid-template-columns: 1fr } .emer { padding-top: 1.25rem } .emer__a .btn { flex: 1 1 100%; justify-content: center } }

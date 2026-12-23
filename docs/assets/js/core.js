@@ -1,6 +1,7 @@
 // Núcleo de todas as páginas: carrinho, favoritos, gavetas, busca, cabeçalho e efeitos comuns.
-import { site, products } from './data.js?v=d1b3152d';
-import { money, clampQty, cleanCart, totals, filterProducts, esc } from './logic.js?v=d1b3152d';
+import { site, products } from './data.js?v=160fe704';
+import { linkContato, contato } from './contato.js?v=160fe704';
+import { money, clampQty, cleanCart, totals, filterProducts, esc } from './logic.js?v=160fe704';
 
 export { site, products };
 export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -141,6 +142,22 @@ $$('dialog').forEach(d => {
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) shut(d); });
   d.addEventListener('cancel', e => { e.preventDefault(); shut(d); });
   d.addEventListener('close', () => { if (!$('dialog[open]')) lenis?.start(); document.body.append($('.toasts')); });
+});
+
+/* ---------- Contato: abre o WhatsApp ou, sem número confirmado, explica a demonstração ---------- */
+function aviso(canal, texto) {
+  $('[data-demo-txt]').textContent = canal === 'ligar' ? 'Aqui a pessoa ligaria para o plantão. O número ainda precisa ser confirmado.' : 'Aqui a pessoa abriria o WhatsApp com esta mensagem:';
+  const m = $('[data-demo-msg]'); m.textContent = texto; m.hidden = !texto || canal === 'ligar'; open('demo');
+}
+export function abrirZap(tipo, texto) {
+  const l = linkContato(site, tipo, 'whatsapp', texto); if (!l) { aviso('whatsapp', texto); return 'aviso'; }
+  window.open(l, '_blank', 'noopener'); return 'aberto';
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-demo], a[href^="tel:"]'); if (!a) return;
+  if (a.dataset.demo) { e.preventDefault(); return aviso(a.dataset.demo, a.dataset.msg); }
+  // No computador o link de ligação pode não abrir nada: mostra o número também.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) toast(`Plantão 24h: ${contato(site, 'plantao').exibir}`);
 });
 
 /* ---------- Conta ---------- */

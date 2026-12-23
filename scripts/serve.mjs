@@ -2,7 +2,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-const base = JSON.parse(fs.readFileSync('src/data/site.json', 'utf8')).basePath, port = +process.argv[2] || 4173, root = path.resolve('docs');
+const base = JSON.parse(fs.readFileSync('src/data/site.json', 'utf8')).basePath, port = +process.argv[2] || 4173, root = path.resolve(process.argv[3] === '.teste' ? '.teste' : 'docs');
 const T = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2', mp4: 'video/mp4', xml: 'application/xml', txt: 'text/plain' };
 http.createServer((q, r) => {
   const u = decodeURIComponent(new URL(q.url, 'http://x').pathname);

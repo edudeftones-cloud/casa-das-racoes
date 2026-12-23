@@ -1,6 +1,6 @@
 // Efeitos da home. Tudo é opcional: sem GSAP ou com movimento reduzido, a página segue completa.
-import { $, $$, calm, lenis, site } from './core.js';
-import { agendaText, isoDay, waLink } from './logic.js';
+import { $, $$, calm, lenis, site, abrirZap } from './core.js';
+import { agendaText, isoDay } from './logic.js';
 const { gsap, ScrollTrigger, Draggable, InertiaPlugin } = window, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const motion = !calm && gsap && ScrollTrigger, play = motion && fine;
 if (motion) gsap.registerPlugin(ScrollTrigger, Draggable, InertiaPlugin);
@@ -188,5 +188,5 @@ ag.addEventListener('submit', e => {
   if (first) { agErr.textContent = 'Falta pouco: confira os campos marcados.'; return first.focus(); }
   agErr.textContent = ''; const v = k => ag[k].value.trim();
   const text = agendaText({ servico: $('[name=servico]:checked', ag).value, pet: v('pet'), especie: v('especie'), porte: v('porte'), dia: v('dia'), periodo: $('[name=periodo]:checked', ag).value, busca: ag.busca.checked, tutor: v('tutor') }, site.marca);
-  window.open(waLink(site.whatsapp, text), '_blank', 'noopener');
+  abrirZap('loja', text);
 });
